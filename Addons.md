@@ -1,0 +1,204 @@
+# Addons
+
+The Project Init system is extensible by an add-on mechanism. You can create your own custom addon resource to include [new project types](#add-custom-project-types) for a particular language, available for the user to select when he wants to create a new project for that language. You can also include entirely [new programming languages](#add-custom-programming-languages) which are not already supported by the base system. On top of that, you can also change most of the appearance and branding to fit your needs. For example, you may change the start [icon](#icon), [title](#title) and [description](#description) which are shown when Project Init is run. Certain system-, project- and language-specific parameters are [configurable](#configuration) via a properties file. You can define your own shell scripts as [hooks](#hooks) that get automatically executed before and/or after a new project is initialized by a user.
+
+An addon resource is a directory containing the files that make up your addon. It is only possible to use one particular addon resource at a time. Therefore, if you have multiple addons, you either have to combine the files into one addon resource directory or explicitly choose which addon to use before you run Project Init.
+
+
+## Setup
+
+Setting up an addon resouce is fairly simple. Create a directory in your filesystem where your addon resources should reside. Add an empty file named '**INIT_ADDONS**' in that directory. This is necessary to mark a directory as a Project Init addon resource. Without that file you will get a warning when you run Project Init with addons enabled. Lastly, in order to inform the Project Init system that this particular directory should be used as an addon resource, you must set the environment variable **$PROJECT_INIT_ADDONS_RES** to the path to that directory.  
+For example, if you want your addon resources to reside in the ```/home/myuser/somedir/myaddon``` directory, you must set the environment variable $PROJECT_INIT_ADDONS_RES to point to that directory, e.g. with:
+
+```bash
+export PROJECT_INIT_ADDONS_RES="/home/myuser/somedir/myaddon";
+```
+
+If you want the environment variable to be set automatically every time you open a new interactive shell, then add the above line to your user's **.bashrc** file.
+
+That's it. Your set up directory will now be considered by the Project Init system.
+
+### Use a Git Repository
+
+A Project Init addon does not necessarily have to be located in your local filesystem. You can also put your addon resources in a Git repository. The rules for the content of the Git repository are the same as with a local directory. There is no added functionality with addons in a Git repository. It just makes it simpler to organise and share your files, particularly if you are using your Project Init addon in the context of an organisation. When you specify an addon as a Git repository, the system will simply clone that repository via the specified protocol (HTTPS or SSH) in a temporary directory and then treat that directory as if you had specified it as the addon resource.
+
+In order to use a Git repository as an addon resource, set the **$PROJECT_INIT_ADDONS_RES** environment variable to the value that you would pass to the **git clone** command if you were to clone that repository manually. In order to mark the addon resource as a Git repository, the environment variable must start with **GIT:** followed by the remote URL.  
+For example, if you put your repository on GitHub, you might set the $PROJECT_INIT_ADDONS_RES environment variable to something like this:
+
+```bash
+export PROJECT_INIT_ADDONS_RES="GIT:git@github.com:my-user/my-addon-repo.git";
+```
+By default, the set **default** branch of your Git repository is used when cloning it. If you want to use a different branch or a specific tag, you can set the **$PROJECT_INIT_ADDONS_RES_BRANCH** environment variable to the desired branch or tag:
+
+
+```bash
+export PROJECT_INIT_ADDONS_RES_BRANCH="my-branch-or-tag";
+```
+
+We recommend setting these environment variables in your user's **.bashrc** file so that you don't have to manually set them every time you want to use Project Init. For a multi-user system you could alternatively set the environment variables in the **/etc/environment** system file.
+
+## Configuration
+
+Certain system-, project- and language-specific parameters can be configured in a central configuration file. The base [project.properties](https://github.com/raven-computing/project-init/blob/v1-latest/project.properties) defines all available properties and their default values. If you want to override one or more properties create a file named '**project.properties**' in the root of your addon resource directory and redefine the corresponding properties to the new values.
+
+For more information, an example and how to query project properties from your addon code, please see the [Configuration](Configuration) Section.
+
+
+## Using the API
+
+When creating addons for the Project Init system, it is advisable, just like with any other software component, to only use public APIs. The API is well documented in the [API Reference](API-Reference) document. As long as your addon depends only on public APIs, it is guaranteed to be compatible to the base Project Init system according to the common [semantic versioning](https://semver.org/) specification.
+
+## Variable Substitution
+
+You can introduce new substitution variables in your addons. The principle is the same as with all substitution variables already provided by the [base system](Introduction#substitution-variables). Your substitution variables must conform to the pattern ```${{VAR_?}}``` where the '**?**' is the identifying name of the corresponding substitution variable. When introducing a new substitution variable, make sure the identifying name is not already used.
+
+You should replace your substitution variables by calls to the [replace_var()](API-Reference#replacevar) function. Usually, these calls are put inside the corresponding *process_files_lvl_X()* callback function, where the *X* is the integer number of the init level that the function is responsible for. This ensures that the substitution variables are replaced at the right time in the process.
+
+As an example, let's say that you have an addon that introduces a new substitution variable named ```${{VAR_MY_NEW_THING}}```. You want to substitute the variable with the value provided by a user prompt in your init script at init level 2. Your init script could look something like this:
+
+```bash
+# Your init script at init level 2
+
+function process_files_lvl_2() {
+  replace_var "MY_NEW_THING" "$var_my_new_thing";
+}
+
+# [...]
+
+logI "Enter the name for your new thing:";
+read_user_input_text;
+var_my_new_thing="$USER_INPUT_ENTERED_TEXT";
+
+# [...]
+
+# Let's say that there is a next init level
+proceed_next_level "$next_dir";
+```
+
+One important thing to note is that the Project Init system does not scan all copied project source template files by default. This means that you might have to register the file(s) where you want to use your new substitution variable with the system. This is done by placing a text file named '**files.txt**' in the root of your addon resource directory and adding a line in that file with the filename of the project source template file(s) you want to scan for substitution variables. You can also use wildcard characters ('*') to specify file patterns. You only have to do this, though, for files that are not already considered by the Project Init system. Take a look at the base [files.txt](https://github.com/raven-computing/project-init/blob/v1-latest/files.txt) file to see what filenames and patterns are already used.
+
+## Declaring a Dependency
+
+If your addon code uses and depends on an external system command (i.e. a command that is not a Bash builtin), then you might want the Project Init system to check whether that command is avaialable. This is sensible, for example, if you manage a Project Init addon for your organisation and you have many users potentially using different Linux distributions and versions and you want to make sure that the utility program that your addon code depends on is available on all systems.
+
+Before you go and declare your own dependencies, please check the base [dependencies.txt](https://github.com/raven-computing/project-init/blob/v1-latest/dependencies.txt) file to see if your dependencies have already been declared. For example, if you use *awk* or *grep* in your addon code, then you don't have to declare them again as the system already depends on them.
+
+If your dependency is not already included in the base 'dependencies.txt' file, then create a file named '**dependencies.txt**' in the root of your addon resource directory. Each additional dependency is put on a separete line. Use the command name by which you want to call the external program in your addon code. Empty lines are allowed. Lines denoting comments must start with a '**#**' character.  
+For example, if you want to use the external command 'mycmd' in your addon code, then you could add the following content to your '**dependencies.txt**' file:
+
+```
+# This is a comment
+mycmd
+
+# Another comment
+```
+
+By default, if the Project Init system cannot find any declared command, the program will refuse to proceed and exit with a failure message. You can override this behaviour by redefining and setting the 'sys.dependencies.onmissing.fail' system property to 'false'.  
+That is, add the following line to the '**project.properties**' file of your addon resource:
+
+```properties
+sys.dependencies.onmissing.fail=false
+```
+
+Please note that a user will still get a warning message for a missing dependency but the Project Init system will otherwise proceed normally. If you are the author of the addon resource, it is your responsibility to ensure that your addon code safely handles the case of a missing dependency.
+
+## Appearance
+
+Your addon can change some aspects of the appearance of the Project Init program. Mainly the icon and text that is shown at the beginning can be adjusted to fit your brand and information.
+
+### Icon
+
+To change the icon that is shown at startup, add a text file named '**icon.ascii.txt**' to the root of your addon resource directory. The content of that file could represent some ASCII-art of your choice or the text representation of your organisation's logo. Please note that the content of the icon file will simply be read and displayed to the user as is. Concretely, each line of the icon file is printed to the user's screen by means of the [logI()](API-Reference#logi) function. Therefore, you could for example use control characters for ANSI-colours and Unicode-smileys to spice up your icon. But please note that we make no statement about whether the terminal of the underlying user supports these features. We therefore generally recommend to stick to plain ASCII characters.
+
+If you want to completely disable the start icon, you can add the following line to your addon '**project.properties**' file:
+
+```properties
+sys.starticon.show=false
+```
+
+### Title
+
+To change the title that is shown at startup, add a text file named '**title.txt**' to the root of your addon resource directory. The content of that file is displayed to the user as is.
+
+If you want to completely disable the start title, you can add the following line to your addon '**project.properties**' file:
+
+```properties
+sys.starttitle.show=false
+```
+
+### Description
+
+To change the description text that is shown at startup, add a text file named '**description.txt**' to the root of your addon resource directory. The content of that file is displayed to the user as is.
+
+If you want to completely disable the start description, you can add the following line to your addon '**project.properties**' file:
+
+```properties
+sys.starttext.show=false
+```
+
+## Versioning
+
+You can specify the version of your addon in a separate file. When this file is present, the Project Init system will read it and show the your addon's version to the user if the default [title text](#title) is used. To specify the version of your addon create a file named '**VERSION**' in the root of your addon resource directory. The file must contain one text line denoting the version of your addon in the format 'major.minor.patch', where '*major*', '*minor*' and '*patch*' are the corresponding version numbers. You may optionally use a '-dev' postfix in the specified version to indicate that it is a development version.
+
+For example, you could specify the version of your addon by adding the following line to the '**VERSION**' file:
+
+```
+1.2.3
+```
+
+or if it is a development version:
+
+```
+1.2.3-dev
+```
+
+## Hooks
+
+Hooks can be used by addons to run arbitrary Bash shell code both at the beginning of the project initialization and at the end after a project was successfully initialized. The two types of hooks, called a *load-hook* and *after-init-hook*, respectively, are represented by executable shell script files in the root directory of the addon.
+
+### Load-Hook
+
+The *load-hook* is executed by the Project Init system after the program has successfully started but before the main form is shown to the user to let him enter his parameters for the new project. In fact, the load-hook is executed even before the start icon is shown. An addon may use a load-hook to perform arbitrary work given the event that a user wants to initialize a new software project.
+
+To add a load-hook to your addon, add a text file named '**load-hook.sh**' to the root of your addon resource directory. Make sure the file is marked as executable. It will then be executed in a shell subprocess by the Project Init system once it has completely loaded. Please note that the script code of the load-hook does not have access to the Project Init API, nor to any defined global variable of the Project Init system. The current working directory will be set to the root directory of the addon resource. Both *stdout* and *stderr* will be redirected to */dev/null*, so you cannot use a load-hook to print something to the user's terminal.
+
+### After-Init-Hook
+
+The *after-init-hook* is executed by the Project Init system at the end after the program has successfully initialized a new project. An addon may use an after-init-hook to perform arbitrary work given the event that a user has initialized a new software project.
+
+To add an after-init-hook to your addon, add a text file named '**after-init-hook.sh**' to the root of your addon resource directory. Make sure the file is marked as executable. It will then be executed in a shell subprocess by the Project Init system after a new project was initialized. Please note that the script code of the after-init-hook does not have access to the Project Init API, nor to any defined global variable of the Project Init system except the **$VAR_PROJECT_DIR** global variable, which will be set to the path to the directory of the newly initialized project. The current working directory will be set to the root directory of the addon resource. Both *stdout* and *stderr* will be redirected to */dev/null*, so you cannot use an after-init-hook to print something to the user's terminal.
+
+## Add Custom Licenses
+
+Adding additional licenses the user can choose from is quite easy. In the root of your addon resource directory create a subdirectory named '**licenses**'. Then for each additional license, create a subdirectory under '*licenses*'. You can name the subdirectories whatever you want. The order of the licenses as displayed in the selection list of the prompt shown to the user is determined by the directory names.
+
+In the subdirectory of your custom license you have to add a couple of files to make it usable. First, add a text file named '**name.txt**'. It should contain one line denoting the human-readable name of the custom license. This name is used in the selection list of the user prompt.  
+Secondly, add a text file named '**license.txt**'. It should contain the legal license text of your custom license. This file will essentially be copied to the project target directory of a newly initialized project that uses your custom license.  
+Lastly, you have to specify how the source code file copyright headers should look like. For that purpose, add a text file named '**header.?**' for every applicable type of source code file, where '**?**' is the corresponding applicable file extension. For example, if you want to define the copyright header used in all Java source code files (i.e. files ending with '*.java*'), then create a file named '*header.java*' and add the corresponding copyright header text.  
+You can use substitution variables in the copyright header text. For example, it is common to use the substitution variables ```${{VAR_COPYRIGHT_YEAR}}``` and ```${{VAR_COPYRIGHT_HOLDER}}``` to indicate the year and owner of the copyright notice. You don't have to process these substitution variables manually in your addon code. This is handled automatically for you by the [project_init_license()](API-Reference#projectinitlicense) function.
+
+It is common to only specify copyright header files for major programming- and markup language extensions. But sometimes there are situations where a different file extension is used for certain source code files, even though the format closely matches the one from a major programming language. In that situation you can instruct the Project Init system to use the copyright header for a specific file extension in the case it encounters a different specific file extension. This is essentially a unidirectional mapping from one file extension to another. To see what mappings already exist in the base system, inspect the base [extension_map.txt](https://github.com/raven-computing/project-init/blob/v1-latest/licenses/extension_map.txt) file. You only have to create a mapping entry if it does not already exist in the base system. To do that, create a file named '**extension_map.txt**' in the '**licenses**' subdirectory of your addon resource. For each mapping, add a line mapping a *key* to a *value* separated by a '*=>*' sign.  
+For example, the following line would instruct the Project Init system to use the copyright header as specified in the *header.xml* file when replacing the ```${{VAR_COPYRIGHT_HEADER}}``` substitution variable in project template source files ending with '*.html*' (i.e. use the same copyright header for HTML files as for XML files):
+
+```
+html => xml
+```
+
+Lines denoting comments must start with a '**#**' character.
+
+## Add Custom Project Types
+
+Your addon can extend the Project Init system to add more project types for already supported programming languages. For that you basically mirror the directory layout of the base system. For example, if you want to add an additional custom project type for Java projects (Java is already supported by Project Init), then simply create a subdirectory named '**java**' in the root of your addon resource directory. Then in that subdirectory add another subdirectory for each additional custom project type. The name of those subdirectories can be whatever you want. However, the name will determine the position of the corresponding project type item in the selection list of the user prompt.
+
+All custom project type subdirectories should contain a '**name.txt**' file with one line denoting the human-readable name of the corresponding project type. This is the name as shown to the user in the selection list.
+
+In order for your custom project type to be recognised by the system, you must provide an init script for it. To do that, add a file named '**init.sh**' to the project type subdirectory. The code in that init script is automatically executed when the user selects your custom project type for initialization. It then takes control and has to proceed with the initialization like any other init script.
+
+## Add Custom Programming Languages
+
+Your addon can extend the Project Init system to add more programming languages which are not already supported by the base system. The way this works is essentially the same as with supported base languages. Simply create a subdirectory for your custom programming language in the root of your addon resource directory. For example, if you want to add support for TypeScript projects, create a subdirectory named 'ts'. In that subdirectory, create a text file named '**name.txt**' and add a single line to it denoting the human-readable name of the custom programming language. This name will be used by the system when displaying your custom language in the selection list.
+
+The subdirectory must be an init level directory. Therefore, you must provide an '**init.sh**' init script. The code in this init script will be executed by the system when the user selects your custom programming language in the shown selecion list.  
+As with programming languages supported by the base system, you must provide at least one project type. Therefore, your custom language subdirectory must have at least one subdirectory containing the init level code and content for that project type.
+
+In init script for init level 1 you can use the [select_project_type()](API-Reference#selectprojecttype) API function to have the Project Init system automatically search for project types and show the corresponding selection list to the user.

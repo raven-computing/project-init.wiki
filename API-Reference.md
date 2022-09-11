@@ -1,4 +1,983 @@
 # Project Init: API Reference
 
-This document will be auto-generated.
+This document is the API reference for the Project Init system v1.0.0
+
+# **Exit Codes**
+
+| Code          |              |      |
+|:-------------:|:-------------|:-----|
+| 0 | EXIT_SUCCESS | Used when a project is successfully initialized and the program has finished without fatal errors. |
+| 1 | EXIT_FAILURE | Used when the program encounters any kind of error. |
+| 5 | EXIT_CANCELLED | Used when the program is terminated by an interrupt signal, e.g. when cancelling by means of Ctrl+C, or when the user does not confirm the project initialization. |
+
+
+# **Globals**
+
+## **CURRENT_LVL_NUMBER**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L205)
+
+Contains the number of the currently active init level. The start (entry point) of the Project Init system, i.e. the source root of the system itself, is defined as level 0 (zero). As the user progresses through the forms, each directory in which the system descends into represents a separate init level, for which a greater level number is assigned. This variable is automatically adjusted to always equal the number of the init level the system is currently in.
+
+---
+
+## **CURRENT_LVL_PATH**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L193)
+
+Contains the absolute path to the directory of the current active init level. As the user progresses through the forms of the various init levels, this variable is automatically adjusted to always point to the init level directory the system is currently in.
+
+---
+
+## **FORM_PROJECT_TYPE_DIR**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L236)
+
+The path to the directory of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
+
+---
+
+## **FORM_PROJECT_TYPE_NAME**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L230)
+
+The name of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
+
+---
+
+## **PROJECT_INIT_ADDONS_IS_DEV_VERSION**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L185)
+
+Indicates whether the loaded addons resource of the running Project Init system is a development version or a release version. This global variable is either true or false.
+
+---
+
+## **PROJECT_INIT_ADDONS_VERSION**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L173)
+
+Holds the version identifier of the addons resources if applicable. This is the version as specified in the VERSION file of the addons resource directory. The format of the value of this variable is 'major.minor.patch', or '?.?.?' if the VERSION file contains an invalid format. If no VERSION file is found, this variable will be empty.
+
+---
+
+## **PROJECT_INIT_IS_DEV_VERSION**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L179)
+
+Indicates whether the running version of the Project Init system is a development version or a release version. This global variable is either true or false.
+
+---
+
+## **PROJECT_INIT_VERSION**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L165)
+
+Holds the version identifier of the Project Init system. The format is 'major.minor.patch'.
+
+---
+
+## **PROPERTY_VALUE**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L259)
+
+Holds the property value set by the [get_property\(\)](#get_property) and [get_boolean_property\(\)](#get_boolean_property) functions.
+
+---
+
+## **SELECTED_NEXT_LEVEL_DIR**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L245)
+
+Holds the name of the directory representing the next init level that was selected by the user. Please note that this is not the absolute path to the selected directory, but rather only the name of the directory within the filesystem. Represents the first return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
+
+---
+
+## **SELECTED_NEXT_LEVEL_DIR_NAME**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L254)
+
+Holds the display name of the directory that was selected by the user. This is not the directory name on the filesystem, but rather the name as it is shown to the user within the form, i.e. as specified by the accompanying 'name.txt' file. Represents the second return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
+
+---
+
+## **USER_INPUT_ENTERED_BOOL**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L224)
+
+Contains the boolean user answer of the yes/no question from the last call to the [read_user_input_yes_no\(\)](#read_user_input_yes_no) function. This variable contains either true or false.
+
+---
+
+## **USER_INPUT_ENTERED_INDEX**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L218)
+
+Contains the selection index of the user choice from the last call to the [read_user_input_selection\(\)](#read_user_input_selection) function. Please note that this index is always zero-based, even when the selection numbers shown to the user within the form selections exhibit a different behaviour.
+
+---
+
+## **USER_INPUT_ENTERED_TEXT**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L210)
+
+Contains the user-entered string from the last call to the [read_user_input_text\(\)](#read_user_input_text) function.
+
+---
+
+# **Functions**
+
+## **add_lang_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2625-L2644)
+
+Adds the specified language standard version and its corresponding label to the list of supported language versions.  
+
+This function can be called by init code to specify that a particular project does support the given language standard. The arguments represent the plain version number (e.g. "17" for C++ version 17) and the corresponding label string (e.g. "C++17") used when such versions are displayed. If the specified version number is already supported, then the function call has no effect.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The version number to add. This argument is mandatory. |
+| $2 | The version label to add. This argument is mandatory. |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| SUPPORTED_LANG_VERSIONS_IDS | The array holding all supported language version numbers. |
+| SUPPORTED_LANG_VERSIONS_LABELS | The array holding all supported language version labels.  |
+
+**Examples:**
+
+```bash
+add_lang_version "99" "C99";
+add_lang_version "17" "C++17";
+add_lang_version "8" "Java8";
+```
+
+
+---
+
+## **clear_lang_versions\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2699-L2702)
+
+Clears all set language versions and their corresponding labels from the list of supported language standards.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| SUPPORTED_LANG_VERSIONS_IDS | The array holding all supported language version numbers. |
+| SUPPORTED_LANG_VERSIONS_LABELS | The array holding all supported language version labels.  |
+
+
+---
+
+## **failure\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L452-L510)
+
+Prints a statement indicating a failed operation.  
+
+This function shows a failure message and prints all given error messages. The program will be terminated by this function with exit code indicated by the global variable $EXIT_FAILURE.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | Optional strings indicating all error messages. Each message is printed on its own line. |
+
+**Stdout:**
+
+Error information.
+
+
+---
+
+## **find_all_files\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1652-L1674)
+
+Finds all files in the project directory indicated by the $var_project_dir variable.  
+
+This function searches for the files specified in the $LIST_FILES_TXT global variable. The search is conducted in the project target directory and is done recursively. The paths to the found files are then cached in the $CACHE_ALL_FILES global variable.  
+
+This function should be called every time the files in the project target directory are changed, i.e. files are added, moved, or deleted. Changes of the file contents are irrelevant. Calling this function ensures that the internally used file cache is up-to-date after the project structure has changed.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| LIST_FILES_TXT | Used to get all file names and file patterns to search for, as an array |
+| CACHE_ALL_FILES | The variable in which all found files are saved.  |
+| var_project_dir | The path to the project directory (target).  |
+
+
+---
+
+## **form_c_binary_name\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L63-L73)
+
+Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_artifact_binary_name | The name of the binary artifact. Is set by this function.  |
+
+
+---
+
+## **form_c_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L47-L53)
+
+Prompts the user to enter the C version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_c_version | The C version string. Is set by this function.  |
+| var_c_version_label | The C version label string. Is set by this function.  |
+
+
+---
+
+## **form_cpp_binary_name\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L149-L159)
+
+Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_artifact_binary_name | The name of the binary artifact. Is set by this function.  |
+
+
+---
+
+## **form_cpp_namespace\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L180-L245)
+
+Prompts the user to enter the namespace that is used by the project code.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_namespace | The entire namespace in dot notation. Is set by this function. |
+| var_namespace_0 | The first package name of the namespace. Is set by this function. |
+| var_namespace_path | The entire namespace in path notation (with slashes). Is set by this function. |
+| var_namespace_colon | The entire namespace in colon notation (with colons). Is set by this function. |
+| var_namespace_header_guard | The namespace embedded in a header guard string. Is set by this function. |
+| var_namespace_decl_begin | The namespace declaration start part as used in code. Is set by this function. |
+| var_namespace_decl_end | The namespace declaration end part as used in code. Is set by this function.  |
+
+
+---
+
+## **form_cpp_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L133-L139)
+
+Prompts the user to enter the C++ version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_cpp_version | The C++ version string. Is set by this function.  |
+| var_cpp_version_label | The C++ version label string. Is set by this function.  |
+
+
+---
+
+## **form_java_namespace\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L135-L178)
+
+Prompts the user to enter the namespace that is used by the project code.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_namespace | The entire namespace in dot notation. Is set by this function. |
+| var_namespace_trailing_sep | The namespace in dot notation, with a trailing dot at the end as the last character. Is set by this function.  |
+
+
+---
+
+## **form_java_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L116-L123)
+
+Prompts the user to enter the Java version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_java_version | The Java version string. Is set by this function.  |
+| var_java_version_label | The Java version label string. Is set by this function.  |
+| var_java_version_pom | The Java version string as used in a project's POM. Is set by this function.  |
+
+
+---
+
+## **form_nodejs_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L45-L52)
+
+Prompts the user to enter the Node.js version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_nodejs_version | The Node.js version string. Is set by this function. |
+| var_nodejs_version_label | The Node.js version label string. Is set by this function.  |
+
+
+---
+
+## **form_python_package_name\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L239-L294)
+
+Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_namespace | The entire namespace in dot notation. Is set by this function. This is equivalent to the package name if no namespace package was defined. |
+| var_namespace_0 | The first namespace package. Is set by this function. This is equivalent to the package name if no namespace package was defined. |
+| var_namespace_path | The entire namespace in path notation (with slashes). Is set by this function. This is equivalent to the package name if no namespace package was defined. |
+| var_package | The main package name of the project. Is set by this function. This is always the last package name, regardless how many namespace packages were defined.  |
+
+
+---
+
+## **form_python_pypi_deployment\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L318-L323)
+
+Prompts the user to enter whether he wants to deploy the project to PyPI.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_use_deploy | A boolean flag indicating whether to deploy project artifacts to PyPI. Is set by this function.  |
+
+
+---
+
+## **form_python_use_linter\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L304-L309)
+
+Prompts the user to enter whether he wants to use a linter during the project development.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_use_linter | A boolean flag indicating whether to use a linter. Is set by this function.  |
+
+
+---
+
+## **form_python_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L165-L191)
+
+Prompts the user to enter the Python version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_python_version | The Python version string. Is set by this function.  |
+
+
+---
+
+## **form_python_virtenv_name\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L201-L219)
+
+Prompts the user to enter the name of the virtual environment to be used by the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_project_virtenv_name | The name of the virtual environment. Is set by this function.  |
+
+
+---
+
+## **form_r_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L43-L49)
+
+Prompts the user to enter the R version to use for the project.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_r_version | The R version string. Is set by this function.  |
+| var_r_version_label | The R version label string. Is set by this function.  |
+
+
+---
+
+## **get_boolean_property\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1351-L1376)
+
+Gets the boolean property value for the specified key.  
+
+This function queries the boolean value for the specified key in the $PROPERTIES global variable and writes the result to [PROPERTY_VALUE](#property_value). It can be used instead of [get_property\(\)](#get_property) if the queried property is known to represent a boolean. If a malformed value is encountered, then a warning is logged. This function guarantees that after it returns the [PROPERTY_VALUE](#property_value) global variable is set to either 'true' or 'false'.  
+
+The default boolean value to use is an optional argument. If it is not specified and the given key does not exist, or the specified default value does not represent a valid boolean, then [PROPERTY_VALUE](#property_value) is set to the string 'false'.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The key of the boolean property to get. Must be specified. |
+| $2 | The default boolean value to use when the specified key does not exist. This argument is optional. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the specified key was found in the available properties.  |
+| 1 | If the specified key was not found in the available properties.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [PROPERTY_VALUE](#property_value) | Will hold the boolean property value for the specified key once this function returns. Holds either the specified default value or the string "false" if no property with such key exists. |
+| PROPERTIES | The variable which contains the key-value pairs. Must be an already declared associative array.  |
+
+**Examples:**
+
+```bash
+get_boolean_property "my.prop.key";
+echo "The boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
+
+get_boolean_property "my.prop.key" "true";
+echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
+```
+
+
+---
+
+## **get_property\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1297-L1310)
+
+Gets the property value for the specified key.  
+
+This function queries the value for the specified key in the $PROPERTIES global variable and writes the result to [PROPERTY_VALUE](#property_value). The default value to use is an optional argument. If it is not specified and the given key does not exist, then [PROPERTY_VALUE](#property_value) is set to an empty string.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The key of the property to get. Must be specified. |
+| $2 | The default value to use when the specified key does not exist. This argument is optional. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the specified key was found in the available properties.  |
+| 1 | If the specified key was not found in the available properties.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [PROPERTY_VALUE](#property_value) | Will hold the property value for the specified key once this function returns. Holds either the specified default value or an empty string if no property with such key exists. |
+| PROPERTIES | The variable which contains the key-value pairs. Must be an already declared associative array.  |
+
+**Examples:**
+
+```bash
+get_property "my.prop.key";
+echo "The value of 'my.prop.key' is '$PROPERTY_VALUE'";
+
+get_property "my.prop.key" "My Default Value";
+echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
+```
+
+
+---
+
+## **load_var\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2229-L2246)
+
+Loads the variable value with the specified key from the corresponding var file.  
+
+The argument represents the variable key for which a var file might exist in the current init level directory.  
+
+This function only loads the variable value from its corresponding file. It does not assign that (global) variable the loaded value. The assignment has to be done manually if necessary.  
+
+The loaded variable value is dumped to stdout. If no variable file can be found in the currently active init level directory, then an empty string is dumped to stdout by this function.
+
+**Stdout:**
+
+The string value of the variable with the specified key, or an empty string if the corresponding var file does not exist.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [CURRENT_LVL_PATH](#current_lvl_path) | The absolute path to the currently active init level directory.  |
+
+**Examples:**
+
+```bash
+var_my_key="$(load_var MY_KEY)";
+```
+
+
+---
+
+## **logE\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L377-L383)
+
+Prints an ERROR level statement on stdout.  
+
+All given error strings are logged on one line.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $* | An arbitrary number of string messages to log |
+
+**Stdout:**
+
+An ERROR level statement.
+
+
+---
+
+## **logI\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L339-L345)
+
+Prints an INFO level statement on stdout.  
+
+All given info strings are logged on one line.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $* | An arbitrary number of string messages to log |
+
+**Stdout:**
+
+An INFO level statement.
+
+
+---
+
+## **logW\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L358-L364)
+
+Prints a WARNING level statement on stdout.  
+
+All given warning strings are logged on one line.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $* | An arbitrary number of string messages to log |
+
+**Stdout:**
+
+A WARNING level statement.
+
+
+---
+
+## **proceed_next_level\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2988-L3037)
+
+Proceeds to the next applicable init level and sources its init.sh script.  
+
+This function should be called when the next init level is ready to be loaded. The directory name for the next init level, relative to the currently active init level directory, should be passed as an argument to this function. If that argument is omitted, the first directory containing an init.sh script will be automatically used as the next init level. If no such directory can be found inside the currently active init level directory, then this function will terminate the program by means of the [failure\(\)](#failure) function.  
+
+The global variables [CURRENT_LVL_PATH](#current_lvl_path), [CURRENT_LVL_NUMBER](#current_lvl_number) are changed accordingly to reflect the changed init level. Additionally, for each immersion into the next init level, a supplementary global variable $SCRIPT_LVL_\*_BASE is declared by this function to point to the corresponding init level directory, where the '\*' corresponds to the init level number.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The directory containing the init.sh script for the next init level. This argument is optional although it should always be specified. |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [CURRENT_LVL_PATH](#current_lvl_path) | The absolute path to the currently active init level directory. Will be set to the next init level. |
+| [CURRENT_LVL_NUMBER](#current_lvl_number) | The number of the current active init level. Will be incremented by one to reflect the changed init level. |
+| SCRIPT_LVL_*_BASE | Will be set to the next init level directory path, according to the corresponding init level number (*).  |
+
+**Examples:**
+
+```bash
+proceed_next_level "my_level_dir";
+```
+
+
+---
+
+## **project_init_copy\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1704-L1762)
+
+Copies all project source template files to the project target directory.  
+
+This function copies all files in the Project Init source directory to the Project Init target directory indicated by the $var_project_dir variable.  
+
+The file cache for the project target files, which is represented by the $CACHE_ALL_FILES global variable, is populated with the paths to the copied files in the target directory as a result of this operation.  
+
+The path to the project source template files can be optionally specified as an argument to this function.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The absolute path to the project source template directory. This argument is optional. If not specified directly, then the directory is assumed to be "$CURRENT_LVL_PATH/source", i.e. the "source" directory in the lowermost init level |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_project_dir | The path to the project directory to which the files will be copied (target). |
+| var_project_name | The name of the project to initialize.  |
+| CACHE_ALL_FILES | The variable in which the paths to all copied files are saved. |
+| [CURRENT_LVL_PATH](#current_lvl_path) | The path to the current init level dir. Used when no path arg is specified  |
+
+
+---
+
+## **project_init_license\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2438-L2524)
+
+Processes the license and copyright information for the project to be initialized.  
+
+This function copies to the project target directory all relevant files with regard to legal information, such as license text files. Furthermore, it is also responsible for setting up copyright boilerplate text in code source files. As part of this process, the corresponding variables are replaced by the correct values.  
+
+The file extensions of all project source code files for which copyright information should be set must be specified as arguments to this function. Otherwise copyright substitution variables are not replaced by their corresponding boilerplate text.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of file extensions representing the project source files in which license and copyright information should be processed. |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_project_dir | The path to the project directory to which the files will be copied (target). |
+| var_project_license | The name of the license applied to the target project. |
+| var_project_license_dir | The absolute path to the license template source directory where all license and copyright information is stored for the concrete license type.  |
+
+**Examples:**
+
+```bash
+project_init_license "java" "xml" "js";
+```
+
+
+---
+
+## **project_init_process\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2539-L2596)
+
+Processes the project source template files copied to the project target directory.  
+
+This function replaces some generally applicable substitution variables and then proceeds to call the process_files_lvl_*() functions in their corresponding init level order.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| var_project_* | Various global variables holding general project information. |
+| [CURRENT_LVL_NUMBER](#current_lvl_number) | The number of the current active init level.  |
+
+
+---
+
+## **read_user_input_selection\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2016-L2074)
+
+Shows the specified strings as numbered selection items and lets the user select one of them.  
+
+This function can be used to present a pick list to the user and get the index of the selected item. The chosen index will be saved in the [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) global variable. The saved index is zero-based and represents a numeric type.  
+
+The entered input of the user is checked for validity. In the case of an invalid input, such as an out of range selection number, this function will exit the program by means of the [failure\(\)](#failure) function.  
+
+A special case for the selection item is the occurrence of the "None" string. If the last specified item equals "None", then if the user chooses that item the [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) variable will be set to an empty string.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of selection items. |
+
+**Stdout:**
+
+A selection list is printed.
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | In the case of a valid item selection.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) | Will be set by this function to contain the zero-based index of the item selected by the user.  |
+
+**Examples:**
+
+```bash
+my_list=("Item A" "Item B" "Item C");
+logI "Choose an item out of the list:";
+read_user_input_selection "${my_list[@]}";
+index=$USER_INPUT_ENTERED_INDEX;
+logI "Selected Item: ${my_list[index]}";
+```
+
+
+---
+
+## **read_user_input_text\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2101-L2109)
+
+Shows a prompt to the user and lets him enter arbitrary text.  
+
+This function can be used to get text input from the user. The entered text will be saved in the [USER_INPUT_ENTERED_TEXT](#user_input_entered_text) global variable. The saved text can be potentially empty if the user simply presses enter without actually entering any text.  
+
+The entered input of the user is not checked for any kind of validity or pattern. If the entered text should be constrained further, this needs to be implemented by the calling code.
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | In the case of a valid text input.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [USER_INPUT_ENTERED_TEXT](#user_input_entered_text) | Will be set by this function to contain the text entered by the user.  |
+
+**Examples:**
+
+```bash
+logI "What's your name?";
+read_user_input_text;
+name=$USER_INPUT_ENTERED_TEXT;
+logI "Hi ${name}! Nice to meet you.";
+```
+
+
+---
+
+## **read_user_input_yes_no\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2158-L2200)
+
+Shows a prompt to the user and lets him answer a yes/no question.  
+
+This function can be used to get a boolean input from the user. The entered text will be processed as a boolean and then saved in the [USER_INPUT_ENTERED_BOOL](#user_input_entered_bool) global variable. The saved value will represent the type bool.  
+
+The entered input of the user is checked for validity, i.e. whether the entered text represents or can be converted to a valid boolean.  
+
+Supported text values for the boolean value of true: "true", "yes", "y", "1"  
+
+Supported text values for the boolean value of false: "false", "no", "n", "0"  
+
+All accepted text input is case insensitive.  
+
+If the entered value does not represent a valid boolean, then this function will exit the program by means of the [failure\(\)](#failure) function.  
+
+For the case where the user does not enter anything and simply presses enter, a default answer can be specified as the first argument to this function.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The default value to use if the user does not enter anything. Must respresent a valid answer. This argument is optional. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | In the case of a valid text input.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [USER_INPUT_ENTERED_BOOL](#user_input_entered_bool) | Will be set by this function to contain the boolean value corresponding to the entered text by the user.  |
+
+**Examples:**
+
+```bash
+logI "Do you like cheese? (Y/n)";
+read_user_input_yes_no true;
+answer=$USER_INPUT_ENTERED_BOOL;
+if [[ $answer == true ]]; then
+  logI "You said that you like cheese.";
+else
+  logI "You said that you do not like cheese.";
+fi
+```
+
+
+---
+
+## **remove_lang_version\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2668-L2687)
+
+Removes the specified language standard from the list of supported language versions.  
+
+This function can be called by init code to specify that a particular project does not support the given language standard. The argument represents the plain version number, e.g. "17" for C++ version 17. If the specified version number is not currently supported anyway, then the function call has no effect.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The version number to remove. This argument is mandatory. |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| SUPPORTED_LANG_VERSIONS_IDS | The array holding all supported language version numbers. |
+| SUPPORTED_LANG_VERSIONS_LABELS | The array holding all supported language version labels.  |
+
+**Examples:**
+
+```bash
+remove_lang_version "17";
+```
+
+
+---
+
+## **replace_var\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2294-L2404)
+
+Replaces all occurrences of the specified variable with the specified value.  
+
+This function will go through every file listed in the $CACHE_ALL_FILES global variable, find all occurrences of the substitution variable and replace them with the specified value. The variable key can be specified in its full canonical form or in an abbreviated form without the "VAR_"-prefix.  
+
+The variable value can be any arbitrary string, including an empty string. Using an empty string will effectively remove the variable from the file (replacing it with nothing). If the variable key corresponds to the only characters on the respective line, then that entire line is removed from the underlying file. If only the variable key is specified, then this function will try to load the variable value from the corresponding var file by means of the [load_var\(\)](#load_var) function. If such a file does not exist, then the variable value is set to the empty string, thus potentially removing the entire line containing the variable from the underlying source file. Therefore, if a variable should be explicitly replaced by an empty string, regardless of any var file, then the value argument ($2) must be specified as an empty string.  
+
+Besides the key and value, a third argument can be passed to this function. That argument represents the file ending by which all present files in the $CACHE_ALL_FILES global variable will be filtered by. That way, it is possible to replace the same variable with different values in different files. Only one file ending can be specified in each function call. A full file name (e.g. Readme.txt) may also be used as such an argument.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The name of the variable to replace. The "VAR_" prefix is optional and can be omitted. This argument is mandatory. |
+| $2 | The value that the variable will be replaced by. Can be an empty string. This argument is optional. |
+| $3 | The file extension or file name to match files against. Only files which are matched are processed by this function. This argument is optional. |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| CACHE_ALL_FILES | The entries of all files that will be processed by this function.  |
+
+**Examples:**
+
+```bash
+replace_var "MY_KEY";
+replace_var "MY_KEY" "";
+replace_var "MY_KEY" "This will be the var value";
+replace_var "VAR_TEST" "value only in .java files" "java";
+```
+
+
+---
+
+## **select_next_level_directory\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2747-L2802)
+
+Prompts the user to select the next init directory.  
+
+This function searches for subordinate init level directories under the currently active init level directory and lets the user select the next init level directory into which to descend. The path to the currently active init level is taken from the [CURRENT_LVL_PATH](#current_lvl_path) global variable. At least one subordinate init level directory must exist at the time this function is called, otherwise the program is terminated by means of the [failure\(\)](#failure) function.  
+
+The found init level directories are presented to the user by a call to the [read_user_input_selection\(\)](#read_user_input_selection) function. The result of that operation is handled by this function, which sets the global variables [SELECTED_NEXT_LEVEL_DIR](#selected_next_level_dir) and [SELECTED_NEXT_LEVEL_DIR_NAME](#selected_next_level_dir_name) to indicate the user selection. Please note that this function does not show any questions to the user. It only displays the selection of init level directories. Any appropriate questions must be handled by the caller prior to calling this function. The result of this function can then be used, for example, as an argument to the [proceed_next_level\(\)](#proceed_next_level) function to perform the actual descent into the next init level.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [SELECTED_NEXT_LEVEL_DIR](#selected_next_level_dir) | The name of the directory of the init level selected by the user. This is the name of the directory in the filesystem. Is set by this function. |
+| [SELECTED_NEXT_LEVEL_DIR_NAME](#selected_next_level_dir_name) | The display name of the directory of the init level selected by the user. This is the name as defined by the 'name.txt' file of the selected init directory. Is set by this function. |
+| [CURRENT_LVL_PATH](#current_lvl_path) | The path to the active init level directory are the time this function is called. Is used to search for subordinate init level directories under this path.  |
+
+**Examples:**
+
+```bash
+logI "Select the next init level directory:";
+select_next_level_directory;
+
+selected_dir="$SELECTED_NEXT_LEVEL_DIR";
+selected_dir_name="$SELECTED_NEXT_LEVEL_DIR_NAME";
+logI "You have selected '$selected_dir_name' which is directory '$selected_dir'";
+
+proceed_next_level "$selected_dir";
+```
+
+
+---
+
+## **select_project_type\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2832-L2951)
+
+Shows the form question for the project type selection.  
+
+This function lets the user select one out of the available project types for the previously chosen programming language and sets the [FORM_PROJECT_TYPE_NAME](#form_project_type_name) and [FORM_PROJECT_TYPE_DIR](#form_project_type_dir) global variables to reflect the user choice.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The ID of the project language to be used. This arg represents the name of the language subdirectory where the project type subdirectories are located. |
+| $2 | The human readable name of the language to be used. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | In the case of a valid project type selection.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [FORM_PROJECT_TYPE_NAME](#form_project_type_name) | The name selected out of the project type list displayed to the user. |
+| [FORM_PROJECT_TYPE_DIR](#form_project_type_dir) | The path to the directory of the selected project type.  |
+
+**Examples:**
+
+```bash
+select_project_type "js" "JavaScript";
+selected_name="$FORM_PROJECT_TYPE_NAME";
+selected_dir="$FORM_PROJECT_TYPE_DIR";
+```
+
+
+---
+
+## **warning\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L396-L398)
+
+Adds a warning to the project initialization summary.  
+
+This function adds the given warning message to the list of warnings shown at the end after a project has been successfully initialized. Only one string can be given to this function per call. Each message will be shown on a separate line.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | A string message to log |
+
+
+---
 

@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.0.3
+This document is the API reference for the Project Init system v1.0.4
 
 # **Exit Codes**
 
@@ -201,9 +201,11 @@ This function should be called every time the files in the project target direct
 ---
 
 ## **form_c_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L63-L73)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L71-L81)
 
-Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).
+Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
+
+The provided answer can be queried in source template files via the VAR_ARTIFACT_BINARY_NAME substitution variable. The associated shell global variable is set by this function.
 
 **Globals:**
 
@@ -215,9 +217,11 @@ Prompts the user to enter the name of the produced binary file name (without pos
 ---
 
 ## **form_c_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L47-L53)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L51-L57)
 
-Prompts the user to enter the C version to use for the project.
+Prompts the user to enter the C version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_C_VERSION_LABEL and VAR_C_VERSION substitution variables. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -230,9 +234,11 @@ Prompts the user to enter the C version to use for the project.
 ---
 
 ## **form_cpp_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L149-L159)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L157-L167)
 
-Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).
+Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
+
+The provided answer can be queried in source template files via the VAR_ARTIFACT_BINARY_NAME substitution variable. The associated shell global variable is set by this function.
 
 **Globals:**
 
@@ -244,9 +250,11 @@ Prompts the user to enter the name of the produced binary file name (without pos
 ---
 
 ## **form_cpp_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L180-L245)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L197-L262)
 
-Prompts the user to enter the namespace that is used by the project code.
+Prompts the user to enter the namespace that is used by the project code.  
+
+The provided answer can be queried in source template files via the VAR_NAMESPACE substitution variable. The namespace value will be in dot notation. Additionally, there are more substitution variables defined as a result of using a namespace. For example, header include guards and the C++ source code namespace declaration have their own substitution variable. Those can be used to further involve an application namespace into the project's source files. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -264,9 +272,11 @@ Prompts the user to enter the namespace that is used by the project code.
 ---
 
 ## **form_cpp_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L133-L139)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L137-L143)
 
-Prompts the user to enter the C++ version to use for the project.
+Prompts the user to enter the C++ version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_CPP_VERSION_LABEL and VAR_CPP_VERSION substitution variables. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -279,9 +289,11 @@ Prompts the user to enter the C++ version to use for the project.
 ---
 
 ## **form_java_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L135-L178)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L148-L191)
 
-Prompts the user to enter the namespace that is used by the project code.
+Prompts the user to enter the namespace that is used by the project code.  
+
+The provided answer can be queried in source template files via the VAR_NAMESPACE_DECLARATION substitution variable. The namespace value will be in dot notation. The associated shell global variable is set by this function.
 
 **Globals:**
 
@@ -294,9 +306,11 @@ Prompts the user to enter the namespace that is used by the project code.
 ---
 
 ## **form_java_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L116-L123)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L124-L131)
 
-Prompts the user to enter the Java version to use for the project.
+Prompts the user to enter the Java version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_JAVA_VERSION and VAR_JAVA_VERSION_LABEL substitution variables. Additionally, since the version identifier might differ when used inside a Maven POM, the VAR_JAVA_VERSION_POM substitution variable is also set. It should be used instead when setting the used Java version inside a POM. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -310,9 +324,11 @@ Prompts the user to enter the Java version to use for the project.
 ---
 
 ## **form_nodejs_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L45-L52)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L49-L56)
 
-Prompts the user to enter the Node.js version to use for the project.
+Prompts the user to enter the Node.js version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_NODEJS_VERSION and VAR_NODEJS_VERSION_LABEL substitution variables. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -325,9 +341,11 @@ Prompts the user to enter the Node.js version to use for the project.
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L239-L294)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L255-L310)
 
-Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.
+Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
+
+The provided answer can be queried in source template files via the VAR_NAMESPACE_DECLARATION substitution variable. The namespace value will be in dot notation. Additionally, there are more substitution variables defined for specific aspects of package declarations. For example, the first package name in a series of namespace package declarations (dot notation) can be accessed by the VAR_NAMESPACE_DECLARATION_0 substitution variable. The associated shell global variables are set by this function.
 
 **Globals:**
 
@@ -342,7 +360,7 @@ Prompts the user to enter the name of the main package, potentially including an
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L318-L323)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L334-L339)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -356,7 +374,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L304-L309)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L320-L325)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -370,9 +388,11 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L165-L191)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L169-L195)
 
-Prompts the user to enter the Python version to use for the project.
+Prompts the user to enter the Python version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_PYTHON_VERSION substitution variable. The associated shell global variable is set by this function.
 
 **Globals:**
 
@@ -384,9 +404,11 @@ Prompts the user to enter the Python version to use for the project.
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L201-L219)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L209-L227)
 
-Prompts the user to enter the name of the virtual environment to be used by the project.
+Prompts the user to enter the name of the virtual environment to be used by the project.  
+
+The provided answer can be queried in source template files via the VAR_PROJECT_VIRTENV_NAME substitution variable. The associated shell global variable is set by this function.
 
 **Globals:**
 
@@ -398,9 +420,11 @@ Prompts the user to enter the name of the virtual environment to be used by the 
 ---
 
 ## **form_r_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L43-L49)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L47-L53)
 
-Prompts the user to enter the R version to use for the project.
+Prompts the user to enter the R version to use for the project.  
+
+The provided answer can be queried in source template files via the VAR_R_VERSION and VAR_R_VERSION_LABEL substitution variables. The associated shell global variables are set by this function.
 
 **Globals:**
 

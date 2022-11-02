@@ -138,7 +138,7 @@ sys.starttext.show=false
 
 ## Versioning
 
-You can specify the version of your addon in a separate file. When this file is present, the Project Init system will read it and show the your addon's version to the user if the default [title text](#title) is used. To specify the version of your addon create a file named '**VERSION**' in the root of your addon resource directory. The file must contain one text line denoting the version of your addon in the format 'major.minor.patch', where '*major*', '*minor*' and '*patch*' are the corresponding version numbers. You may optionally use a '-dev' postfix in the specified version to indicate that it is a development version.
+You can specify the version of your addon in a separate file. When this file is present, the Project Init system will read it and show your addon's version to the user if the default [title text](#title) is used. To specify the version of your addon, create a file named '**VERSION**' in the root of your addon resource directory. The file must contain one text line denoting the version of your addon in the format 'major.minor.patch', where '*major*', '*minor*' and '*patch*' are the corresponding version numbers. You may optionally use a '-dev' postfix to indicate that it is a development version.
 
 For example, you could specify the version of your addon by adding the following line to the '**VERSION**' file:
 

@@ -136,6 +136,25 @@ If you want to completely disable the start description, you can add the followi
 sys.starttext.show=false
 ```
 
+### Notification Icon
+
+*Since v1.1.0*  
+You can change the icon within the desktop notification that is shown when a project is successfully initialized. By default, the standard icon representing the used programming language is used. Your addon can both override this globally or individually for one or more specific languages. The notification icon is defined by an image file in your addon resource. The file must always be named '**icon.notif.png**', even when defining multiple different icons in separate directories for different situations. We recommend using a **48x48 PNG** image.
+
+If you want to show a custom icon in the desktop notification regardless of the used programming language of the project, that is you always want your custom icon to be used, then place your custom icon directly in the root of you addon resouce.  
+If your addon provides a new programming language or you want to redefine the icon of an already supported language, you only have to place the 'icon.notif.png' image file in the applicable subdirectory. For example, if you want to redefine the icon when initializing C++ projects, your image file would go to '*your_addon_res/cpp/icon.notif.png*'.
+
+If you want to disable desktop notifications entirely, you can add the following line to your addon '**project.properties**' file:
+
+```properties
+sys.notification.success.show=false
+```
+
+### Success Message
+
+*Since v1.1.0*  
+You can adjust the message shown when a new project is successfully initialized. This both affects the message printed in the terminal as well as the description text in the desktop notification (if enabled). To change the text, set the [PROJECT_INIT_SUCCESS_MESSAGE](https://github.com/raven-computing/project-init/wiki/API-Reference#project_init_success_message) global variable in any of your addon's init scripts to the message of your choice.
+
 ## Versioning
 
 You can specify the version of your addon in a separate file. When this file is present, the Project Init system will read it and show your addon's version to the user if the default [title text](#title) is used. To specify the version of your addon, create a file named '**VERSION**' in the root of your addon resource directory. The file must contain one text line denoting the version of your addon in the format 'major.minor.patch', where '*major*', '*minor*' and '*patch*' are the corresponding version numbers. You may optionally use a '-dev' postfix to indicate that it is a development version.

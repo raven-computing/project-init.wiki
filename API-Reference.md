@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.1.0
+This document is the API reference for the Project Init system v1.1.1
 
 # **Exit Codes**
 
@@ -219,7 +219,7 @@ This function should be called every time the files in the project target direct
 ---
 
 ## **form_c_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L72-L83)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L77-L90)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -229,13 +229,14 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 
 |      |              |
 |:-----|:-------------|
-| var_artifact_binary_name | The name of the binary artifact. Is set by this function.  |
+| var_artifact_binary_name | The name of the binary artifact. Is set by this function. |
+| var_artifact_binary_name_upper | The name of the binary artifact in all upper-case. Is set by this function.  |
 
 
 ---
 
 ## **form_c_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L51-L58)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L54-L61)
 
 Prompts the user to enter the C version to use for the project.  
 
@@ -252,7 +253,7 @@ The provided answer can be queried in source template files via the VAR_C_VERSIO
 ---
 
 ## **form_cpp_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L158-L169)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L163-L176)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -262,13 +263,14 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 
 |      |              |
 |:-----|:-------------|
-| var_artifact_binary_name | The name of the binary artifact. Is set by this function.  |
+| var_artifact_binary_name | The name of the binary artifact. Is set by this function. |
+| var_artifact_binary_name_upper | The name of the binary artifact in all upper-case. Is set by this function.  |
 
 
 ---
 
 ## **form_cpp_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L199-L265)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L206-L272)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -290,7 +292,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_cpp_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L137-L144)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L140-L147)
 
 Prompts the user to enter the C++ version to use for the project.  
 

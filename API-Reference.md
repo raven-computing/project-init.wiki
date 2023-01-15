@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.1.1
+This document is the API reference for the Project Init system v1.1.2
 
 # **Exit Codes**
 
@@ -14,35 +14,35 @@ This document is the API reference for the Project Init system v1.1.1
 # **Globals**
 
 ## **CURRENT_LVL_NUMBER**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L205)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L207)
 
 Contains the number of the currently active init level. The start (entry point) of the Project Init system, i.e. the source root of the system itself, is defined as level 0 (zero). As the user progresses through the forms, each directory in which the system descends into represents a separate init level, for which a greater level number is assigned. This variable is automatically adjusted to always equal the number of the init level the system is currently in.
 
 ---
 
 ## **CURRENT_LVL_PATH**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L193)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L195)
 
 Contains the absolute path to the directory of the current active init level. As the user progresses through the forms of the various init levels, this variable is automatically adjusted to always point to the init level directory the system is currently in.
 
 ---
 
 ## **FORM_PROJECT_TYPE_DIR**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L236)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L238)
 
 The path to the directory of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
 
 ---
 
 ## **FORM_PROJECT_TYPE_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L230)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L232)
 
 The name of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
 
 ---
 
 ## **HYPERLINK_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L266)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L268)
 
 Holds the value computed and set by the [make_hyperlink\(\)](#make_hyperlink) function. The string value might contain terminal escape codes.
 
@@ -51,79 +51,79 @@ Holds the value computed and set by the [make_hyperlink\(\)](#make_hyperlink) fu
 ---
 
 ## **PROJECT_INIT_ADDONS_IS_DEV_VERSION**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L185)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L187)
 
 Indicates whether the loaded addons resource of the running Project Init system is a development version or a release version. This global variable is either true or false.
 
 ---
 
 ## **PROJECT_INIT_ADDONS_VERSION**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L173)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L175)
 
 Holds the version identifier of the addons resources if applicable. This is the version as specified in the VERSION file of the addons resource directory. The format of the value of this variable is 'major.minor.patch', or '?.?.?' if the VERSION file contains an invalid format. If no VERSION file is found, this variable will be empty.
 
 ---
 
 ## **PROJECT_INIT_IS_DEV_VERSION**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L179)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L181)
 
 Indicates whether the running version of the Project Init system is a development version or a release version. This global variable is either true or false.
 
 ---
 
 ## **PROJECT_INIT_SUCCESS_MESSAGE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L273)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L276)
 
-The message to show when a project is successfully initialized. This text is shown in the terminal and in the desktop notification.
+The message to show when a project is successfully initialized. This text is shown in the terminal and in the desktop notification. A new value can be set to this variable to change the success message.
 
 **Since:** 1.1.0
 
 ---
 
 ## **PROJECT_INIT_VERSION**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L165)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L167)
 
 Holds the version identifier of the Project Init system. The format is 'major.minor.patch'.
 
 ---
 
 ## **PROPERTY_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L259)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L261)
 
 Holds the property value set by the [get_property\(\)](#get_property) and [get_boolean_property\(\)](#get_boolean_property) functions.
 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L245)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L247)
 
 Holds the name of the directory representing the next init level that was selected by the user. Please note that this is not the absolute path to the selected directory, but rather only the name of the directory within the filesystem. Represents the first return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L254)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L256)
 
 Holds the display name of the directory that was selected by the user. This is not the directory name on the filesystem, but rather the name as it is shown to the user within the form, i.e. as specified by the accompanying 'name.txt' file. Represents the second return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
 ---
 
 ## **USER_INPUT_ENTERED_BOOL**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L224)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L226)
 
 Contains the boolean user answer of the yes/no question from the last call to the [read_user_input_yes_no\(\)](#read_user_input_yes_no) function. This variable contains either true or false.
 
 ---
 
 ## **USER_INPUT_ENTERED_INDEX**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L218)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L220)
 
 Contains the selection index of the user choice from the last call to the [read_user_input_selection\(\)](#read_user_input_selection) function. Please note that this index is always zero-based, even when the selection numbers shown to the user within the form selections exhibit a different behaviour.
 
 ---
 
 ## **USER_INPUT_ENTERED_TEXT**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L210)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L212)
 
 Contains the user-entered string from the last call to the [read_user_input_text\(\)](#read_user_input_text) function.
 
@@ -132,7 +132,7 @@ Contains the user-entered string from the last call to the [read_user_input_text
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2993-L3014)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3006-L3027)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -164,7 +164,7 @@ add_lang_version "8" "Java8";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3070-L3073)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3083-L3086)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -179,7 +179,7 @@ Clears all set language versions and their corresponding labels from the list of
 ---
 
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L611-L669)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L614-L672)
 
 Prints a statement indicating a failed operation.  
 
@@ -461,7 +461,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 
 Gets the boolean property value for the specified key.  
 
-This function queries the boolean value for the specified key in the $PROPERTIES global variable and writes the result to [PROPERTY_VALUE](#property_value). It can be used instead of [get_property\(\)](#get_property) if the queried property is known to represent a boolean. If a malformed value is encountered, then a warning is logged. This function guarantees that after it returns the [PROPERTY_VALUE](#property_value) global variable is set to either 'true' or 'false'.  
+This function queries the boolean value with the specified key in the global property store and writes the result to the [PROPERTY_VALUE](#property_value) global variable. It can be used instead of [get_property\(\)](#get_property) if the queried property is known to represent a boolean. If a malformed value is encountered, then a warning is logged. This function guarantees that after it returns the [PROPERTY_VALUE](#property_value) global variable is set to either 'true' or 'false'.  
 
 The default boolean value to use is an optional argument. If it is not specified and the given key does not exist, or the specified default value does not represent a valid boolean, then [PROPERTY_VALUE](#property_value) is set to the string 'false'.
 
@@ -483,8 +483,7 @@ The default boolean value to use is an optional argument. If it is not specified
 
 |      |              |
 |:-----|:-------------|
-| [PROPERTY_VALUE](#property_value) | Will hold the boolean property value for the specified key once this function returns. Holds either the specified default value or the string "false" if no property with such key exists. |
-| PROPERTIES | The variable which contains the key-value pairs. Must be an already declared associative array.  |
+| [PROPERTY_VALUE](#property_value) | Will hold the boolean property value for the specified key once this function returns. Holds either the specified default value or the string "false" if no property with such key exists.  |
 
 **Examples:**
 
@@ -500,11 +499,11 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1533-L1546)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1535-L1548)
 
 Gets the property value for the specified key.  
 
-This function queries the value for the specified key in the $PROPERTIES global variable and writes the result to [PROPERTY_VALUE](#property_value). The default value to use is an optional argument. If it is not specified and the given key does not exist, then [PROPERTY_VALUE](#property_value) is set to an empty string.
+This function queries the value with the specified key in the global property store and writes the result to the [PROPERTY_VALUE](#property_value) global variable. The default value to use is an optional argument. If it is not specified and the given key does not exist, then [PROPERTY_VALUE](#property_value) is set to an empty string.
 
 **Arguments:**
 
@@ -524,8 +523,7 @@ This function queries the value for the specified key in the $PROPERTIES global 
 
 |      |              |
 |:-----|:-------------|
-| [PROPERTY_VALUE](#property_value) | Will hold the property value for the specified key once this function returns. Holds either the specified default value or an empty string if no property with such key exists. |
-| PROPERTIES | The variable which contains the key-value pairs. Must be an already declared associative array.  |
+| [PROPERTY_VALUE](#property_value) | Will hold the property value for the specified key once this function returns. Holds either the specified default value or an empty string if no property with such key exists.  |
 
 **Examples:**
 
@@ -541,7 +539,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2577-L2594)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2590-L2607)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -571,7 +569,7 @@ var_my_key="$(load_var MY_KEY)";
 ---
 
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L419-L426)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L422-L429)
 
 Prints an ERROR level statement on stdout.  
 
@@ -591,7 +589,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L380-L386)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L383-L389)
 
 Prints an INFO level statement on stdout.  
 
@@ -611,7 +609,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L399-L406)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L402-L409)
 
 Prints a WARNING level statement on stdout.  
 
@@ -631,7 +629,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L704-L726)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L707-L729)
 
 Creates a hyperlink from the specified URL.  
 
@@ -670,7 +668,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3364-L3440)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3377-L3453)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -731,7 +729,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2796-L2887)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2809-L2900)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -763,7 +761,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2902-L2964)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2915-L2977)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -780,7 +778,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2336-L2413)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2336-L2426)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
@@ -826,7 +824,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2440-L2453)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2453-L2466)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -859,7 +857,7 @@ logI "Hi ${name}! Nice to meet you.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2502-L2548)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2515-L2561)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
@@ -912,7 +910,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3038-L3058)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3051-L3071)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -941,7 +939,7 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2642-L2762)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2655-L2775)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -978,7 +976,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3118-L3174)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3131-L3187)
 
 Prompts the user to select the next init directory.  
 
@@ -1011,7 +1009,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3204-L3327)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3217-L3340)
 
 Shows the form question for the project type selection.  
 
@@ -1049,7 +1047,7 @@ selected_dir="$FORM_PROJECT_TYPE_DIR";
 ---
 
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L439-L441)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L442-L444)
 
 Adds a warning to the project initialization summary.  
 

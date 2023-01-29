@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.1.2
+This document is the API reference for the Project Init system v1.1.3
 
 # **Exit Codes**
 
@@ -132,7 +132,7 @@ Contains the user-entered string from the last call to the [read_user_input_text
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3006-L3027)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3011-L3032)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -164,7 +164,7 @@ add_lang_version "8" "Java8";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3083-L3086)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3088-L3091)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -179,7 +179,7 @@ Clears all set language versions and their corresponding labels from the list of
 ---
 
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L614-L672)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L619-L677)
 
 Prints a statement indicating a failed operation.  
 
@@ -199,7 +199,7 @@ Error information.
 ---
 
 ## **find_all_files\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1926-L1948)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1931-L1953)
 
 Finds all files in the project directory indicated by the $var_project_dir variable.  
 
@@ -457,7 +457,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 ---
 
 ## **get_boolean_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1587-L1612)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1592-L1617)
 
 Gets the boolean property value for the specified key.  
 
@@ -499,7 +499,7 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1535-L1548)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1540-L1553)
 
 Gets the property value for the specified key.  
 
@@ -539,7 +539,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2590-L2607)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2595-L2612)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -569,7 +569,7 @@ var_my_key="$(load_var MY_KEY)";
 ---
 
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L422-L429)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L425-L432)
 
 Prints an ERROR level statement on stdout.  
 
@@ -589,7 +589,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L383-L389)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L386-L392)
 
 Prints an INFO level statement on stdout.  
 
@@ -609,7 +609,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L402-L409)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L405-L412)
 
 Prints a WARNING level statement on stdout.  
 
@@ -629,7 +629,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L707-L729)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L712-L734)
 
 Creates a hyperlink from the specified URL.  
 
@@ -668,7 +668,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3377-L3453)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3382-L3458)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -700,7 +700,7 @@ proceed_next_level "my_level_dir";
 ---
 
 ## **project_init_copy\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1978-L2036)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1983-L2041)
 
 Copies all project source template files to the project target directory.  
 
@@ -729,7 +729,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2809-L2900)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2814-L2905)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -761,7 +761,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2915-L2977)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2920-L2982)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -778,7 +778,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2336-L2426)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2341-L2431)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
@@ -824,7 +824,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2453-L2466)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2458-L2471)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -857,7 +857,7 @@ logI "Hi ${name}! Nice to meet you.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2515-L2561)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2520-L2566)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
@@ -910,7 +910,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3051-L3071)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3056-L3076)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -939,7 +939,7 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2655-L2775)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2660-L2780)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -976,7 +976,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3131-L3187)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3136-L3192)
 
 Prompts the user to select the next init directory.  
 
@@ -1009,7 +1009,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3217-L3340)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3222-L3345)
 
 Shows the form question for the project type selection.  
 
@@ -1047,7 +1047,7 @@ selected_dir="$FORM_PROJECT_TYPE_DIR";
 ---
 
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L442-L444)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L445-L447)
 
 Adds a warning to the project initialization summary.  
 

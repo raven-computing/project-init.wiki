@@ -67,7 +67,7 @@ select_project_type "example" "Example";
 proceed_next_level "$FORM_PROJECT_TYPE_DIR";
 ```
 
-As you can see, we only have to call two functions at this init level. First, the [select_project_type()](https://github.com/raven-computing/project-init/wiki/API-Reference#select_project_type) function lets the user select a project type under the *example* subdirectory. We don't have a project type yet but will create one below. The directory of the project type chosen by the user is saved in the [FORM_PROJECT_TYPE_DIR](https://github.com/raven-computing/project-init/wiki/API-Reference#form_project_type_dir) global variable. We then pass that information to the [proceed_next_level()](https://github.com/raven-computing/project-init/wiki/API-Reference#proceed_next_level) function to instruct Project Init to descend into the next init level, i.e. the directory containing the selected project type.
+As you can see, we only have to call two functions at this init level. First, the [select_project_type()](https://github.com/raven-computing/project-init/wiki/API-Reference-v1#select_project_type) function lets the user select a project type under the *example* subdirectory. We don't have a project type yet but will create one below. The directory of the project type chosen by the user is saved in the [FORM_PROJECT_TYPE_DIR](https://github.com/raven-computing/project-init/wiki/API-Reference-v1#form_project_type_dir) global variable. We then pass that information to the [proceed_next_level()](https://github.com/raven-computing/project-init/wiki/API-Reference-v1#proceed_next_level) function to instruct Project Init to descend into the next init level, i.e. the directory containing the selected project type.
 
 ### Create a Project Type
 

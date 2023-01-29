@@ -42,4 +42,4 @@ When using the environment variable you don't even have to name the file 'projec
 
 ## Query Properties in Code
 
-This is only useful when you create an addon. You can query all properties at any point in your addon code by using the [get_property()](API-Reference#get_property) or [get_boolean_property()](API-Reference#get_boolean_property) function. That way you can, for example, define your own properties and adjust the behaviour of your addon based on certain conditions.
+This is only useful when you create an addon. You can query all properties at any point in your addon code by using the [get_property()](API-Reference-v1#get_property) or [get_boolean_property()](API-Reference-v1#get_boolean_property) function. That way you can, for example, define your own properties and adjust the behaviour of your addon based on certain conditions.

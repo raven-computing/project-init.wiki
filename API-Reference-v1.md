@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.1.3
+This document is the API reference for the Project Init system v1.1.4
 
 # **Exit Codes**
 
@@ -132,7 +132,7 @@ Contains the user-entered string from the last call to the [read_user_input_text
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3011-L3032)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3020-L3041)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -164,7 +164,7 @@ add_lang_version "8" "Java8";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3088-L3091)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3097-L3100)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -668,7 +668,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3382-L3458)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3391-L3467)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -729,7 +729,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2814-L2905)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2823-L2914)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -761,7 +761,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2920-L2982)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2929-L2991)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -910,7 +910,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3056-L3076)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3065-L3085)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -939,7 +939,7 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2660-L2780)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2660-L2789)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -976,7 +976,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3136-L3192)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3145-L3201)
 
 Prompts the user to select the next init directory.  
 
@@ -1009,7 +1009,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3222-L3345)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3231-L3354)
 
 Shows the form question for the project type selection.  
 

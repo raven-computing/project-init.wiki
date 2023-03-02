@@ -17,7 +17,7 @@ In order to mark the newly created directory as a Project Init addon, we must al
 touch INIT_ADDONS
 ```
 
-Then, in order to tell Project Init to use our new addon, we must set the environment variable ```PROJECT_INIT_ADDONS_RES``` to the path to the addon's directory. Since we're already in it, we can use the ```PWD``` shell environment variable to give us the absolute path:
+Then, in order to tell Project Init to use our new addon, we must set the environment variable ```PROJECT_INIT_ADDONS_RES``` to the path of the addon's directory. Since we're already in it, we can use the ```PWD``` shell environment variable to give us the absolute path:
 
 ```shell
 export PROJECT_INIT_ADDONS_RES="$PWD"

@@ -221,3 +221,9 @@ The subdirectory must be an init level directory. Therefore, you must provide an
 As with programming languages supported by the base system, you must provide at least one project type. Therefore, your custom language subdirectory must have at least one subdirectory containing the init level code and content for that project type.
 
 In init script for init level 1 you can use the [select_project_type()](API-Reference-v1#select_project_type) API function to have the Project Init system automatically search for project types and show the corresponding selection list to the user.
+
+
+## Testing
+
+*To be Released in v1.2.0*  
+This content will be released in version 1.2.0

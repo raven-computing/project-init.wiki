@@ -225,5 +225,73 @@ In init script for init level 1 you can use the [select_project_type()](API-Refe
 
 ## Testing
 
-*To be Released in v1.2.0*  
-This content will be released in version 1.2.0
+*Since v1.2.0*  
+Addons can use the functionality test API to automate testing. Each test case will validate that the functionality of a given addon is as expected. To facilitate this, you have to provide the test parameters for each test case in a specific file and then instruct the Project Init tool to execute a test run with those parameters. The parameters are basically the answers that a normal user would provide for the questions in the form of the program. The tool will then run through normally with the supplied answers and initialize the corresponding concrete project in a temporary location. You can then perform some checks in the code of your test case to make sure that the initialized project actually contains certain files and folders.
+
+### Testing Setup
+
+Setting up testing for your addon is very easy as the process is well integrated into the Project Init tool.  
+In the source root of your addon, create a **tests** directory. This is where all of your testing-related files will be placed.
+
+For each test case you have to create two files. A test case script that implements at least one specific testing function and a properties file that contains the parameters for the specific test case.
+
+The test case script must be named **test_func_?.sh**, where the **?** is the name of the test case. You can theoretically pick any name you want but we recommend that you organise your test case names according to the directory structure of the underlying project type that the specific test case covers. For example, if you have read the [tutorial for project types](https://github.com/raven-computing/project-init/wiki/Tutorial%3A-Add-a-New-Project-Type), then in the given tutorial example project type you could name your test file *test_func_java_example_app.sh*.
+
+Each test case script file must also be accompanied by a properties file defining the test parameters. These files must be placed inside the **tests/resources** directory. By convention, the file name is similar to the name of the related script file but it has the pattern **test_?.properties** instead, where the **?** is the name of the test case.
+
+Lastly, in order to execute the entire test suite for your addon, you have to call the **test.sh** control script of the Project Init tool and ensure that the path specified by the *--test-path* option points to your addon's source root. We provide an official addon **test.sh** control script to do all of this for you automatically. To use it, simply copy the [test.sh](https://github.com/raven-computing/project-init/blob/v1-latest/addons/test.sh) control script to your addon's source root. Then, whenever you want to run your addon's test suite, you just execute the **test.sh** scipt from your source root.
+
+### Test Case Script
+
+Placing a test case script file with the correct name pattern (see previous section) inside your addons **tests** directory will allow the Project Init testing facility to automatically pick it up during testing. Each test case script must define at least the **test_functionality()** function. This is the entrypoint for your functionality test case. That function will be automatically called by the testing facility.
+
+An example test case script could look like this:
+```bash
+#!/bin/bash
+
+#*****  Example Test Case  *****#
+
+
+function test_functionality() {
+  test_functionality_with "test_example.properties";
+  return $?;
+}
+
+function test_functionality_result() {
+  local files=();
+  files+=("this_file_should_exist");
+
+  local not_files=();
+  not_files+=("this_file_SHOULD_NOT_exist");
+
+  local dirs=();
+  dirs+=("this_directory_should_exist");
+
+  local not_dirs=();
+  not_dirs+=("this_directory_SHOULD_NOT_exist");
+
+  assert_files_exist "${files[@]}"         &&
+  assert_files_not_exist "${not_files[@]}" &&
+  assert_dirs_exist "${dirs[@]}"           &&
+  assert_dirs_not_exist "${not_dirs[@]}";
+  return $?;
+}
+
+```
+
+### Test Case Parameter
+
+Test case parameter files are not automatically recognised by the testing facility, instead they have to be explicitly specified as an argument by the test case script when it calls the test_functionality_with() function.
+
+An example test case parameter file could look like this:
+```properties
+# @NAME: addon Java example app
+project.name=Test_Run
+project.description=Functionality Test for the Addon Example App
+project.license=My New License
+project.dir=addons/04A_example_app
+project.language=Java
+project.type=My Example Application
+java.version=Java 17
+```
+

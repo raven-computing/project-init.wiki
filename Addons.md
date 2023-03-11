@@ -286,6 +286,8 @@ function test_functionality_result() {
 
 ```
 
+Note: In all of your test case scripts, **do not** place any code outside of functions. Your test case scripts are sourced at an appropriate time automatically by the Project Init testing facilities. Hence, placing any code in the global scope will result in that code being executed directly when the test case script file is sourced. This can mess up the printed output of the *test.sh* script and even potentially render your test case useless. Always place your test case code in a function scope.
+
 ### Test Case Parameters
 
 Test case parameter files are not automatically recognised by the testing facility, instead they have to be explicitly specified as an argument by the test case script when it calls the [test_functionality_with()](API-Reference-v1#test_functionality_with) function.

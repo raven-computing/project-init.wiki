@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.1.5
+This document is the API reference for the Project Init system v1.2.0
 
 # **Exit Codes**
 
@@ -41,8 +41,17 @@ The name of the project type selected by the user. This global var holds one of 
 
 ---
 
+## **FORM_QUESTION_ID**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L250)
+
+The identifier of the question for which form input is requested. This variable can be set before calling the [read_user_input_selection\(\)](#read_user_input_selection) , [read_user_input_text\(\)](#read_user_input_text) or [read_user_input_yes_no\(\)](#read_user_input_yes_no) function to make the form question that follows assignable by a unique identifier. Currently, this is only used during testing. When a value is set before calling any of the aforementioned functions, it instructs those functions to read the user-provided answer from a prepared internal data structure.
+
+**Since:** 1.2.0
+
+---
+
 ## **HYPERLINK_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L268)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L280)
 
 Holds the value computed and set by the [make_hyperlink\(\)](#make_hyperlink) function. The string value might contain terminal escape codes.
 
@@ -72,7 +81,7 @@ Indicates whether the running version of the Project Init system is a developmen
 ---
 
 ## **PROJECT_INIT_SUCCESS_MESSAGE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L276)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L288)
 
 The message to show when a project is successfully initialized. This text is shown in the terminal and in the desktop notification. A new value can be set to this variable to change the success message.
 
@@ -88,21 +97,21 @@ Holds the version identifier of the Project Init system. The format is 'major.mi
 ---
 
 ## **PROPERTY_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L261)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L273)
 
 Holds the property value set by the [get_property\(\)](#get_property) and [get_boolean_property\(\)](#get_boolean_property) functions.
 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L247)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L259)
 
 Holds the name of the directory representing the next init level that was selected by the user. Please note that this is not the absolute path to the selected directory, but rather only the name of the directory within the filesystem. Represents the first return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L256)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L268)
 
 Holds the display name of the directory that was selected by the user. This is not the directory name on the filesystem, but rather the name as it is shown to the user within the form, i.e. as specified by the accompanying 'name.txt' file. Represents the second return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
@@ -132,7 +141,7 @@ Contains the user-entered string from the last call to the [read_user_input_text
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3030-L3051)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3078-L3099)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -163,8 +172,199 @@ add_lang_version "8" "Java8";
 
 ---
 
+## **assert_dirs_exist\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/utils.sh#L251-L266)
+
+Asserts that all directories given as arguments exist.  
+
+This function is supposed to be used in test suites.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of directories to check. At least one directory must be specified. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If all specified directories exist.  |
+| 1 | If at least one of the specified directories does not exist.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| ASSERT_FAIL_MISSING_DIRS | Will contain all directories that have failed this assertion. Is set by this function.  |
+
+**Examples:**
+
+```bash
+dirs=("myDirA" "myDirB" "myDirC");
+assert_dirs_exist "${dirs[@]}";
+```
+
+
+---
+
+## **assert_dirs_not_exist\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/utils.sh#L291-L306)
+
+Asserts that all directories given as arguments do not exist.  
+
+This function is supposed to be used in test suites.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of directories to check. At least one directory must be specified. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If all specified directories do not exist.  |
+| 1 | If at least one of the specified directories does exist.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| ASSERT_FAIL_ADVERSE_DIRS | Will contain all directories that have failed this assertion. Is set by this function.  |
+
+**Examples:**
+
+```bash
+dirs=("myDirA" "myDirB" "myDirC");
+assert_dirs_not_exist "${dirs[@]}";
+```
+
+
+---
+
+## **assert_equal\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/utils.sh#L128-L146)
+
+Asserts that the first specified argument is equal to the second argument.  
+
+This function is supposed to be used in test suites. Any encountered errors may be printed on stdout.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The expected value of the assertion. This is a mandatory argument. |
+| $2 | The actual value of the assertion. This is a mandatory argument. |
+| $3 | The status code to be returned by this function if the two given values are not equal. This usually comes from the status code returned by the command which produced the actual value. |
+
+**Stdout:**
+
+An error message in the case that the actual value is not equal to the expected value, dumped to stdout.
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the specified arguments are equal.  |
+| 1 | If the specified arguments are not equal.  |
+
+**Examples:**
+
+```bash
+expected="A";
+actual="$(echo A)";
+assert_equal "$expected" "$actual" $?;
+```
+
+
+---
+
+## **assert_files_exist\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/utils.sh#L171-L186)
+
+Asserts that all files given as arguments exist.  
+
+This function is supposed to be used in test suites.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of files to check. At least one file must be specified. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If all specified files exist.  |
+| 1 | If at least one of the specified files does not exist.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| ASSERT_FAIL_MISSING_FILES | Will contain all files that have failed this assertion. Is set by this function.  |
+
+**Examples:**
+
+```bash
+files=("fileA.txt" "fileB.txt" "fileC.json");
+assert_files_exist "${files[@]}";
+```
+
+
+---
+
+## **assert_files_not_exist\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/utils.sh#L211-L226)
+
+Asserts that all files given as arguments do not exist.  
+
+This function is supposed to be used in test suites.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $@ | A series of files to check. At least one file must be specified. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If all specified files do not exist.  |
+| 1 | If at least one of the specified files does exist.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| ASSERT_FAIL_ADVERSE_FILES | Will contain all files that have failed this assertion. Is set by this function.  |
+
+**Examples:**
+
+```bash
+files=("fileA.txt" "fileB.txt" "fileC.json");
+assert_files_not_exist "${files[@]}";
+```
+
+
+---
+
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3107-L3110)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3155-L3158)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -179,7 +379,7 @@ Clears all set language versions and their corresponding labels from the list of
 ---
 
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L619-L677)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L631-L689)
 
 Prints a statement indicating a failed operation.  
 
@@ -199,7 +399,7 @@ Error information.
 ---
 
 ## **find_all_files\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1931-L1955)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1969-L1993)
 
 Finds all files in the project directory indicated by the $var_project_dir variable.  
 
@@ -219,7 +419,7 @@ This function should be called every time the files in the project target direct
 ---
 
 ## **form_c_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L77-L90)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L99-L112)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -229,6 +429,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | c.binary.name  |
 | var_artifact_binary_name | The name of the binary artifact. Is set by this function. |
 | var_artifact_binary_name_upper | The name of the binary artifact in all upper-case. Is set by this function.  |
 
@@ -236,7 +437,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_c_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L54-L61)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L75-L82)
 
 Prompts the user to enter the C version to use for the project.  
 
@@ -246,6 +447,7 @@ The provided answer can be queried in source template files via the VAR_C_VERSIO
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | c.version  |
 | var_c_version | The C version string. Is set by this function.  |
 | var_c_version_label | The C version label string. Is set by this function.  |
 
@@ -253,7 +455,7 @@ The provided answer can be queried in source template files via the VAR_C_VERSIO
 ---
 
 ## **form_cpp_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L163-L176)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L185-L198)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -263,6 +465,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | cpp.binary.name  |
 | var_artifact_binary_name | The name of the binary artifact. Is set by this function. |
 | var_artifact_binary_name_upper | The name of the binary artifact in all upper-case. Is set by this function.  |
 
@@ -270,7 +473,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_cpp_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L206-L272)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L229-L295)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -280,6 +483,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | cpp.namespace  |
 | var_namespace | The entire namespace in dot notation. Is set by this function. |
 | var_namespace_0 | The first package name of the namespace. Is set by this function. |
 | var_namespace_path | The entire namespace in path notation (with slashes). Is set by this function. |
@@ -292,7 +496,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_cpp_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L140-L147)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L161-L168)
 
 Prompts the user to enter the C++ version to use for the project.  
 
@@ -302,6 +506,7 @@ The provided answer can be queried in source template files via the VAR_CPP_VERS
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | cpp.version  |
 | var_cpp_version | The C++ version string. Is set by this function.  |
 | var_cpp_version_label | The C++ version label string. Is set by this function.  |
 
@@ -309,7 +514,7 @@ The provided answer can be queried in source template files via the VAR_CPP_VERS
 ---
 
 ## **form_java_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L149-L193)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L171-L215)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -319,6 +524,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | java.namespace  |
 | var_namespace | The entire namespace in dot notation. Is set by this function. |
 | var_namespace_trailing_sep | The namespace in dot notation, with a trailing dot at the end as the last character. Is set by this function.  |
 
@@ -326,7 +532,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_java_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L124-L132)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L145-L153)
 
 Prompts the user to enter the Java version to use for the project.  
 
@@ -336,6 +542,7 @@ The provided answer can be queried in source template files via the VAR_JAVA_VER
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | java.version  |
 | var_java_version | The Java version string. Is set by this function.  |
 | var_java_version_label | The Java version label string. Is set by this function.  |
 | var_java_version_pom | The Java version string as used in a project's POM. Is set by this function.  |
@@ -344,7 +551,7 @@ The provided answer can be queried in source template files via the VAR_JAVA_VER
 ---
 
 ## **form_nodejs_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L49-L57)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L68-L76)
 
 Prompts the user to enter the Node.js version to use for the project.  
 
@@ -354,6 +561,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | js.nodejs.version  |
 | var_nodejs_version | The Node.js version string. Is set by this function. |
 | var_nodejs_version_label | The Node.js version label string. Is set by this function.  |
 
@@ -361,7 +569,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L257-L313)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L280-L336)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -371,6 +579,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | python.package.name  |
 | var_namespace | The entire namespace in dot notation. Is set by this function. This is equivalent to the package name if no namespace package was defined. |
 | var_namespace_0 | The first namespace package. Is set by this function. This is equivalent to the package name if no namespace package was defined. |
 | var_namespace_path | The entire namespace in path notation (with slashes). Is set by this function. This is equivalent to the package name if no namespace package was defined. |
@@ -380,7 +589,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L338-L344)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L363-L369)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -388,13 +597,14 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | python.pypi.deployment  |
 | var_use_deploy | A boolean flag indicating whether to deploy project artifacts to PyPI. Is set by this function.  |
 
 
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L323-L329)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L347-L353)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -402,13 +612,14 @@ Prompts the user to enter whether he wants to use a linter during the project de
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | python.use.linter  |
 | var_use_linter | A boolean flag indicating whether to use a linter. Is set by this function.  |
 
 
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L169-L196)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L190-L217)
 
 Prompts the user to enter the Python version to use for the project.  
 
@@ -418,13 +629,14 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | python.version  |
 | var_python_version | The Python version string. Is set by this function.  |
 
 
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L210-L229)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L232-L251)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -434,13 +646,14 @@ The provided answer can be queried in source template files via the VAR_PROJECT_
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | python.virtenv.name  |
 | var_project_virtenv_name | The name of the virtual environment. Is set by this function.  |
 
 
 ---
 
 ## **form_r_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L47-L54)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L88-L95)
 
 Prompts the user to enter the R version to use for the project.  
 
@@ -450,6 +663,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 
 |      |              |
 |:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | r.version  |
 | var_r_version | The R version string. Is set by this function.  |
 | var_r_version_label | The R version label string. Is set by this function.  |
 
@@ -457,7 +671,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 ---
 
 ## **get_boolean_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1592-L1617)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1620-L1645)
 
 Gets the boolean property value for the specified key.  
 
@@ -499,7 +713,7 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1540-L1553)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1568-L1581)
 
 Gets the property value for the specified key.  
 
@@ -539,7 +753,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2605-L2622)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2646-L2670)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -547,7 +761,7 @@ The argument represents the variable key for which a var file might exist in the
 
 This function only loads the variable value from its corresponding file. It does not assign that (global) variable the loaded value. The assignment has to be done manually if necessary.  
 
-The loaded variable value is dumped to stdout. If no variable file can be found in the currently active init level directory, then an empty string is dumped to stdout by this function.
+The loaded variable value is dumped to stdout. If no variable file can be found in the currently active init level directory, then the upper init levels are searched in reversed order, until the root init level is reached. If the root init level was reached and no suitable file can be found, then an empty string is dumped to stdout by this function.
 
 **Stdout:**
 
@@ -569,7 +783,7 @@ var_my_key="$(load_var MY_KEY)";
 ---
 
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L425-L432)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L437-L444)
 
 Prints an ERROR level statement on stdout.  
 
@@ -589,7 +803,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L386-L392)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L398-L404)
 
 Prints an INFO level statement on stdout.  
 
@@ -609,7 +823,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L405-L412)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L417-L424)
 
 Prints a WARNING level statement on stdout.  
 
@@ -629,7 +843,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L712-L734)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L724-L746)
 
 Creates a hyperlink from the specified URL.  
 
@@ -668,7 +882,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3401-L3477)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3450-L3526)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -700,7 +914,7 @@ proceed_next_level "my_level_dir";
 ---
 
 ## **project_init_copy\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1986-L2051)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2024-L2089)
 
 Copies all project source template files to the project target directory.  
 
@@ -729,7 +943,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2833-L2924)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2881-L2972)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -761,7 +975,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2939-L3001)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2987-L3049)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -778,7 +992,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2351-L2441)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2389-L2479)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
@@ -824,7 +1038,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2468-L2481)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2506-L2519)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -857,7 +1071,7 @@ logI "Hi ${name}! Nice to meet you.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2530-L2576)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2568-L2614)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
@@ -910,7 +1124,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3075-L3095)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3123-L3143)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -939,7 +1153,7 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2670-L2799)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2718-L2847)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -976,7 +1190,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3155-L3211)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3203-L3259)
 
 Prompts the user to select the next init directory.  
 
@@ -1009,7 +1223,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3241-L3364)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3290-L3413)
 
 Shows the form question for the project type selection.  
 
@@ -1033,7 +1247,8 @@ This function lets the user select one out of the available project types for th
 |      |              |
 |:-----|:-------------|
 | [FORM_PROJECT_TYPE_NAME](#form_project_type_name) | The name selected out of the project type list displayed to the user. |
-| [FORM_PROJECT_TYPE_DIR](#form_project_type_dir) | The path to the directory of the selected project type.  |
+| [FORM_PROJECT_TYPE_DIR](#form_project_type_dir) | The path to the directory of the selected project type. |
+| [FORM_QUESTION_ID](#form_question_id) | project.type  |
 
 **Examples:**
 
@@ -1046,8 +1261,45 @@ selected_dir="$FORM_PROJECT_TYPE_DIR";
 
 ---
 
+## **test_functionality_with\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L103-L227)
+
+Executes a functionality test run with the specified test parameters.  
+
+This function is supposed to be used in test suites. The specified file must contain the test run parameters. The file must be properties-formatted and each test parameter corresponds to one property line.
+
+**Since:** 1.2.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | A file containing the test run parameters. It is presumed that the file is located relative to the 'tests/resources' directory. This is a mandatory argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the test run has finished successfully, without any errors or warnings.  |
+| nz | In the case of a test failure due to any reason.  |
+
+**Examples:**
+
+```bash
+# Inside the test case file 'tests/test_func_example.sh'
+function test_functionality() {
+  # Execute a test run with the parameters specified
+  # in the 'tests/resources/test_example.properties' file
+  test_functionality_with "test_example.properties";
+  return $?;
+}
+```
+
+
+---
+
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L445-L447)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L457-L459)
 
 Adds a warning to the project initialization summary.  
 

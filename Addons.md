@@ -175,6 +175,8 @@ or if it is a development version:
 
 Hooks can be used by addons to run arbitrary Bash shell code both at the beginning of the project initialization and at the end after a project was successfully initialized. The two types of hooks, called a *load-hook* and *after-init-hook*, respectively, are represented by executable shell script files in the root directory of the addon.
 
+Note: Since v1.2.0 a warning is shown if the shell script of any hook exits with a non-zero exit status.
+
 ### Load-Hook
 
 The *load-hook* is executed by the Project Init system after the program has successfully started but before the main form is shown to the user to let him enter his parameters for the new project. In fact, the load-hook is executed even before the start icon is shown. An addon may use a load-hook to perform arbitrary work given the event that a user wants to initialize a new software project.

@@ -16,26 +16,37 @@ export PROJECT_INIT_ADDONS_RES="/home/myuser/somedir/myaddon";
 
 If you want the environment variable to be set automatically every time you open a new interactive shell, then add the above line to your user's **.bashrc** file.
 
+Since v1.2.0 you can also specify the addon to be used by a configuration file in your user's HOME directory. To do that, put the value of the $PROJECT_INIT_ADDONS_RES environment variable in the **project-init-addons-res** file instead. The file must be placed in your user's HOME directory. You can precede the filename with a '.' (dot) to make the file hidden.  
+If the **project-init-addons-res** configuration file is present, it takes precedence over the **$PROJECT_INIT_ADDONS_RES** environment variable.
+
 That's it. Your set up directory will now be considered by the Project Init system.
 
 ### Use a Git Repository
 
 A Project Init addon does not necessarily have to be located in your local filesystem. You can also put your addon resources in a Git repository. The rules for the content of the Git repository are the same as with a local directory. There is no added functionality with addons in a Git repository. It just makes it simpler to organise and share your files, particularly if you are using your Project Init addon in the context of an organisation. When you specify an addon as a Git repository, the system will simply clone that repository via the specified protocol (HTTPS or SSH) in a temporary directory and then treat that directory as if you had specified it as the addon resource.
 
-In order to use a Git repository as an addon resource, set the **$PROJECT_INIT_ADDONS_RES** environment variable to the value that you would pass to the **git clone** command if you were to clone that repository manually. In order to mark the addon resource as a Git repository, the environment variable must start with **GIT:** followed by the remote URL.  
+In order to use a Git repository as an addon resource, set the **$PROJECT_INIT_ADDONS_RES** environment variable or **project-init-addons-res** configuration file to the value that you would pass to the **git clone** command if you were to clone that repository manually. In order to mark the addon resource as a Git repository, the environment variable value or configuration file content must start with '**GIT:**' followed by the remote URL.  
 For example, if you put your repository on GitHub, you might set the $PROJECT_INIT_ADDONS_RES environment variable to something like this:
 
 ```bash
 export PROJECT_INIT_ADDONS_RES="GIT:git@github.com:my-user/my-addon-repo.git";
 ```
-By default, the set **default** branch of your Git repository is used when cloning it. If you want to use a different branch or a specific tag, you can set the **$PROJECT_INIT_ADDONS_RES_BRANCH** environment variable to the desired branch or tag:
 
+Or equivalently, put the content in the **project-init-addons-res** configuration file:
+```text
+GIT:git@github.com:my-user/my-addon-repo.git
+```
+
+By default, the set **default** branch of your Git repository is used when cloning it. If you want to use a different branch or a specific tag, you can set the **$PROJECT_INIT_ADDONS_RES_BRANCH** environment variable to the desired branch or tag:
 
 ```bash
 export PROJECT_INIT_ADDONS_RES_BRANCH="my-branch-or-tag";
 ```
 
-We recommend setting these environment variables in your user's **.bashrc** file so that you don't have to manually set them every time you want to use Project Init. For a multi-user system you could alternatively set the environment variables in the **/etc/environment** system file.
+Since v1.2.0 you can also specify the branch or tag by a configuration file in your user's $HOME directory. To do that, put the value of the $PROJECT_INIT_ADDONS_RES_BRANCH environment variable in the **project-init-addons-res-branch** file instead. The file must be placed in your user's $HOME directory. You can precede the filename with a '.' (dot) to make the file hidden.  
+If the **project-init-addons-res-branch** configuration file is present, it takes precedence over the **$PROJECT_INIT_ADDONS_RES_BRANCH** environment variable.
+
+Since v1.2.0 we recommend using configuration files if possible, but the use of environment variables is still supported. If you decide to use environment variables, we recommend to set them in your user's **.bashrc** file so that you don't have to manually set them every time you want to use Project Init. For a multi-user system you could alternatively set the environment variables in the **/etc/environment** system file.
 
 ## Configuration
 

@@ -305,7 +305,7 @@ The key of each defined property corresponds to what would be assigned to the [F
 | project.type        | The concrete project type to initialize based on the chosen programming language |
 
 
-If an *init.sh* script of your addon uses a form API fucntion, then you can find the corresponding question identifier that is used by that function in the its API documentation. If your addon defines its own functions for form questions, then make sure you set the [FORM_QUESTION_ID](API-Reference-v1#form_question_id) global variable right before your init code asks the question to the user, so that your test cases can refer to that question by an identifier in a test case parameter file.
+If an *init.sh* script of your addon uses a form API function, then you can find the corresponding question identifier that is used by that function in its API documentation. If your addon defines its own functions for form questions, then make sure you set the [FORM_QUESTION_ID](API-Reference-v1#form_question_id) global variable right before your init code asks the question to the user, so that your test cases can refer to that question by an identifier in a test case parameter file.
 
 
 A typical test case parameter file could look like this:
@@ -322,4 +322,4 @@ java.version=Java 17
 
 ### Test Configuration
 
-You test suite can run with an altered Project Init configuration. This can be useful to avoid certain behaviour that would not be appropriate to be included in a test case run. To change the configuration specifically used in test suites, place a **project.properties** file inside the **tests/resources** directory. That file is equivalent to the main configuration file of your addon (see section [Configuration](#configuration)) but it is only loaded during test runs. It may override any configuration property, even if it was already overridden by your addon.
+Your test suite can run with an altered Project Init configuration. This can be useful to avoid certain behaviour that would not be appropriate to be included in a test case run. To change the configuration specifically used in test suites, place a **project.properties** file inside the **tests/resources** directory. That file is equivalent to the main configuration file of your addon (see section [Configuration](#configuration)) but it is only loaded during test runs. It may override any configuration property, even if it was already overridden by your addon.

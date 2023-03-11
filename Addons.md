@@ -226,7 +226,7 @@ In init script for init level 1 you can use the [select_project_type()](API-Refe
 ## Testing
 
 *Since v1.2.0*  
-Addons can use the functionality test API to automate testing. Each test case will validate that the functionality of a given addon is as expected. To facilitate this, you have to provide the test parameters for each test case in a specific file and then instruct the Project Init tool to execute a test run with those parameters. The parameters are basically the answers that a normal user would provide for the questions in the form of the program. The tool will then run through normally with the supplied answers and initialize the corresponding concrete project in a temporary location. You can then perform some checks in the code of your test case to make sure that the initialized project actually contains certain files and folders.
+Addons can use the functionality test API to automate testing. This previously internal API was published and made available to addons in version 1.2.0 of Project Init. Each test case will validate that the functionality of a given addon is as expected. To facilitate this, you have to provide the test parameters for each test case in a specific file and then instruct the Project Init tool to execute a test run with those parameters. The parameters are basically the answers that a normal user would provide for the questions in the form of the program. The tool will then run through normally with the supplied answers and initialize the corresponding concrete project in a temporary location. You can then perform some checks in the code of your test case to make sure that the initialized project actually contains certain files and folders.
 
 ### Tests Setup
 

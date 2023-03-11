@@ -323,3 +323,29 @@ java.version=Java 17
 ### Test Configuration
 
 Your test suite can run with an altered Project Init configuration. This can be useful to avoid certain behaviour that would not be appropriate to be included in a test case run. To change the configuration specifically used in test suites, place a **project.properties** file inside the **tests/resources** directory. That file is equivalent to the main configuration file of your addon (see section [Configuration](#configuration)) but it is only loaded during test runs. It may override any configuration property, even if it was already overridden by your addon.
+
+### Test Automation with GitHub Actions
+
+If you place your addon in a repository on GitHub, regardless whether it's public or private, then you might want to have your functionality tests automatically run when someone pushes commits. Doing this with GitHub Actions is super easy. You can use the below workflow file to accomplish this. In you addon's repository simply create a file **.github/workflows/test.yaml** and copy the following content into it:
+
+```yaml
+name: 'Test'
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  test-functionality:
+    name: 'Addon Functionality'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout'
+        uses: actions/checkout@v3
+
+      - name: 'Test Functionality'
+        env:
+          TERMINAL_NO_USE_CNTRL_CHARS: '1'
+        run: ./test.sh
+
+```

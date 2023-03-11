@@ -228,7 +228,7 @@ In init script for init level 1 you can use the [select_project_type()](API-Refe
 *Since v1.2.0*  
 Addons can use the functionality test API to automate testing. Each test case will validate that the functionality of a given addon is as expected. To facilitate this, you have to provide the test parameters for each test case in a specific file and then instruct the Project Init tool to execute a test run with those parameters. The parameters are basically the answers that a normal user would provide for the questions in the form of the program. The tool will then run through normally with the supplied answers and initialize the corresponding concrete project in a temporary location. You can then perform some checks in the code of your test case to make sure that the initialized project actually contains certain files and folders.
 
-### Testing Setup
+### Tests Setup
 
 Setting up testing for your addon is very easy as the process is well integrated into the Project Init tool.  
 In the source root of your addon, create a **tests** directory. This is where all of your testing-related files will be placed.
@@ -245,7 +245,14 @@ Lastly, in order to execute the entire test suite for your addon, you have to ca
 
 Placing a test case script file with the correct name pattern (see previous section) inside your addons **tests** directory will allow the Project Init testing facility to automatically pick it up during testing. Each test case script must define at least the **test_functionality()** function. This is the entrypoint for your functionality test case. That function will be automatically called by the testing facility.
 
-An example test case script could look like this:
+Theoretically, you could do just about anything inside the *test_functionality()* function. The return value determines whether the functionality test run is successful or not. The function should return 0 (zero) for a successful test run (i.e. passed test), and non-zero if the test failed. So you could implement your own testing functions and capabilities in any way you want. Usually, however, the *test_functionality()* function would simply instruct the Project Init testing facilities to start a functionality test run using a specific properties file containing the test parameters. This can be done by calling the [test_functionality_with()](API-Reference-v1#test_functionality_with) function and specifying the properties file to use as an argument. Since it also returns the status code of the executed test run (passed/failed), the *test_functionality()* function implementation for a test case usually just calls the *test_functionality_with()* function to execute a specific test run and then returns its exit code (see example below).
+
+When calling the [test_functionality_with()](API-Reference-v1#test_functionality_with) function, a complete test run is executed and all generated files are saved in a temporary location. By specifying the test parameters, the Project Init tool is able to go through the entire form in a specific path and initialize a new test project based on the provided test parameters (i.e. form answers) automatically just as if a real user was doing it manually by running Project Init with your addon enabled. This asserts that the underlying project type with the given parameters can actually be initialized without warnings and errors. Additionally, you may also want to assert in your tests case that certain files or directories are actually present or non-existent in the initialized ptoject. For that purpose, after the test project is initialized without any warnings and errors, the testing facility will call the **test_functionality_result()** function in your functionality test case script file. This is completely optional, so you don't necessarily have to define that function.  
+Inside the *test_functionality_result()* function, you can perform all the checks to ensure that the expected files are present in the initialized project. The Project Init testing facilities provide API functions to ensure file/directory existence/non-existence. You can create an array of filenames that you want to check and then pass this to one of the [assert_files_exist()](API-Reference-v1#assert_files_exist), [assert_dirs_exist()](API-Reference-v1#assert_dirs_exist), [assert_files_not_exist()](API-Reference-v1#assert_files_not_exist) or [assert_dirs_not_exist()](API-Reference-v1#assert_dirs_not_exist) functions. The return code of the *test_functionality_result()* function is used to determine whether the result tests are successful or not. The function should return 0 (zero) for a successful result test and non-zero if the result test failed.
+
+With all the above information, you can create functionality test cases for your own addon. The overall structure of test cases looks fairly similar.
+
+A typical test case script could look like this:
 ```bash
 #!/bin/bash
 
@@ -279,11 +286,24 @@ function test_functionality_result() {
 
 ```
 
-### Test Case Parameter
+### Test Case Parameters
 
-Test case parameter files are not automatically recognised by the testing facility, instead they have to be explicitly specified as an argument by the test case script when it calls the test_functionality_with() function.
+Test case parameter files are not automatically recognised by the testing facility, instead they have to be explicitly specified as an argument by the test case script when it calls the [test_functionality_with()](API-Reference-v1#test_functionality_with) function.
+A test case parameter file is a simple properties-formatted text file. Lines starting with '#' are ignored as comments. Each non-comment line specifies the value of a concrete test parameter as a property, i.e. key-value-pair. The first line of each test case parameter file may contain a special comment denoting the name of the test case run. This special comment must start with ```# @NAME: ``` in order to be recognised as such. This is used to display a more descriptive name for the test run in the summary. If this special comment is not present in the test case parameter file, then the name of the file is used instead.
 
-An example test case parameter file could look like this:
+The key of each defined property corresponds to what would be assigned to the [FORM_QUESTION_ID](API-Reference-v1#form_question_id) global variable right before emitting a form question to the user. The value of each defined property defines the answer to that form question when the test run is executed. The following table shows the question identifiers used for the main form questions usually shown at the beginning:
+
+| Question Identifier | Description |
+|:-------------------:|:-----------:|
+| project.name        | The name of the project |
+| project.description | The short description of the project |
+| project.name        | The name of the project |
+| project.name        | The name of the project |
+| project.name        | The name of the project |
+project.license
+
+
+A typical test case parameter file could look like this:
 ```properties
 # @NAME: addon Java example app
 project.name=Test_Run

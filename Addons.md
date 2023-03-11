@@ -318,3 +318,6 @@ project.type=My Example Application
 java.version=Java 17
 ```
 
+### Test Configuration
+
+You test suite can run with an altered Project Init configuration. This can be useful to avoid certain behaviour that would not be appropriate to be included in a test case run. To change the configuration specifically used in test suites, place a **project.properties** file inside the **tests/resources** directory. That file is equivalent to the main configuration file of your addon (see section [Configuration](#configuration)) but it is only loaded during test runs. It may override any configuration property, even if it was already overridden by your addon.

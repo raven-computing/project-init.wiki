@@ -303,7 +303,7 @@ The key of each defined property corresponds to what would be assigned to the [F
 | project.type        | The concrete project type to initialize based on the chosen programming language |
 
 
-If an **init.sh** script of your addon uses a form API fucntion, then you can find the corresponding question identifier that is used by that function in the its API documentation. If your addon defines its own functions for form questions, then make sure you set the [FORM_QUESTION_ID](API-Reference-v1#form_question_id) global variable right before your init code asks the question to the user, so that your test cases can refer to that question by an identifier in a test case parameter file.
+If an *init.sh* script of your addon uses a form API fucntion, then you can find the corresponding question identifier that is used by that function in the its API documentation. If your addon defines its own functions for form questions, then make sure you set the [FORM_QUESTION_ID](API-Reference-v1#form_question_id) global variable right before your init code asks the question to the user, so that your test cases can refer to that question by an identifier in a test case parameter file.
 
 
 A typical test case parameter file could look like this:

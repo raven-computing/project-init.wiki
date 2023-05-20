@@ -97,6 +97,10 @@ Then in your init script at that level you just have to call the [load_var_from_
 
 Since v1.3.0 it is deprecated behaviour to place the substitution variable files directly in an init level directory. It is still supported but will show a deprecation warning. If your addon still relies on this behaviour, then please move the substitution variable files in a '**var**' subdirectory under the init level where they reside and remove any 'var_'-prefix and '.txt'-suffix from the file name. Please also make sure that your addon's init code uses the [load_var_from_file()](API-Reference-v1#load_var_from_file) function instead of the deprecated [load_var()](API-Reference-v1#load_var) function.
 
+## Shared Source Templates
+
+* TODO
+
 ## Declaring a Dependency
 
 If your addon code uses and depends on an external system command (i.e. a command that is not a Bash builtin), then you might want the Project Init system to check whether that command is avaialable. This is sensible, for example, if you manage a Project Init addon for your organisation and you have many users potentially using different Linux distributions and versions and you want to make sure that the utility program that your addon code depends on is available on all systems.

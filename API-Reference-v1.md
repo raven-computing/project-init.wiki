@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.2.1
+This document is the API reference for the Project Init system v1.3.0
 
 # **Exit Codes**
 
@@ -81,7 +81,7 @@ Indicates whether the running version of the Project Init system is a developmen
 ---
 
 ## **PROJECT_INIT_SUCCESS_MESSAGE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L288)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L296)
 
 The message to show when a project is successfully initialized. This text is shown in the terminal and in the desktop notification. A new value can be set to this variable to change the success message.
 
@@ -117,6 +117,15 @@ Holds the display name of the directory that was selected by the user. This is n
 
 ---
 
+## **SUPPRESS_DEPRECATION_WARNING**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L308)
+
+Can be set to `true` in order to suppress the printing of a deprecation warning for the next call of any deprecated function. This variable is automatically reset to `false` by a deprecated function once it returns. Thus, code using deprecated functions must set this variable before each call if deprecation warnings should be suppressed for all of them. Please note that the automatic reset of the variable value only applies if the underlying deprecated function is called within the same shell environment.
+
+**Since:** 1.3.0
+
+---
+
 ## **USER_INPUT_ENTERED_BOOL**
 [\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L226)
 
@@ -138,10 +147,19 @@ Contains the user-entered string from the last call to the [read_user_input_text
 
 ---
 
+## **VAR_FILE_VALUE**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L288)
+
+Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_file) function. The string value might contain arbitrary characters, including special characters. It might be empty if no corresponding var file was found.
+
+**Since:** 1.3.0
+
+---
+
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3078-L3099)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3573-L3594)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -364,7 +382,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3155-L3158)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3650-L3653)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -378,8 +396,43 @@ Clears all set language versions and their corresponding labels from the list of
 
 ---
 
+## **copy_shared\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2765-L2832)
+
+Loads a shared template resource and copies it to the destination path.  
+
+This function searches for a shared source template resource specified by the first argument, loads it if it exists and copies it to the location in the project target directory specified by the second argument. The underlying target project directory must already be created before calling this function.  
+
+Addons resources are considered and can potentially override any shared template from the base resources. If the file in the project target directory, specified by the second argument, does already exist, it will be replaced by the specified shared template resource.
+
+**Since:** 1.3.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The name of the shared resource to load and copy. This is the path of the file, relative to the 'share' directory. The path must not be absolute. |
+| $2 | The destination file to copy the shared resource to. Must be a path to a file in the project target directory. The path must not be absolute. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the shared resource was successfully copied.  |
+| 1 | If the shared resource could not be found.  |
+| 2 | If the shared resource exists but could not be copied.  |
+
+**Examples:**
+
+```bash
+copy_shared "copy/this/shared/res" "to/this/path/in/my/project";
+```
+
+
+---
+
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L631-L689)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L666-L724)
 
 Prints a statement indicating a failed operation.  
 
@@ -399,7 +452,7 @@ Error information.
 ---
 
 ## **find_all_files\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1969-L1993)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2080-L2104)
 
 Finds all files in the project directory indicated by the $var_project_dir variable.  
 
@@ -419,7 +472,7 @@ This function should be called every time the files in the project target direct
 ---
 
 ## **form_c_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L99-L112)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L79-L92)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -437,7 +490,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_c_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L75-L82)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L55-L62)
 
 Prompts the user to enter the C version to use for the project.  
 
@@ -455,7 +508,7 @@ The provided answer can be queried in source template files via the VAR_C_VERSIO
 ---
 
 ## **form_cpp_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L185-L198)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L165-L178)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -473,7 +526,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_cpp_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L229-L295)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L209-L275)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -496,7 +549,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_cpp_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L161-L168)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L141-L148)
 
 Prompts the user to enter the C++ version to use for the project.  
 
@@ -513,8 +566,29 @@ The provided answer can be queried in source template files via the VAR_CPP_VERS
 
 ---
 
+## **form_docker_integration\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libform.sh#L472-L508)
+
+Prompts the user to enter whether he wants Docker integration.  
+
+Enabling Docker integration for a project means that a user can build and test the project inside a virtualized environment of a Docker container. This makes it easier, for example, to build a project from source because a user does not have to worry about the underlying toolchain. Integration with Docker is always optional.  
+
+This function will set the `var_project_integration_docker_enabled` global variable to either "1" or "0", depending on the user's choice. You may then handle this information in one of your custom `process_files_lvl_*()` functions.  
+
+The project source files responsible for the Docker integration should reside in a **'.docker'** directory inside the project source root. If the user chooses to disable Docker integration for a project, then that directory is automatically removed from the project during initialization.
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [FORM_QUESTION_ID](#form_question_id) | project.integration.docker  |
+| var_project_integration_docker_enabled | Indicates whether the user wants to enable Docker integration for the project or not. Is set to the string "1" if Docker integration should be enabled, otherwise it is set to "0". Is set by this function.  |
+
+
+---
+
 ## **form_java_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L171-L215)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L151-L195)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -532,7 +606,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_java_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L145-L153)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L125-L133)
 
 Prompts the user to enter the Java version to use for the project.  
 
@@ -551,7 +625,7 @@ The provided answer can be queried in source template files via the VAR_JAVA_VER
 ---
 
 ## **form_nodejs_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L68-L76)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/js/init.sh#L50-L58)
 
 Prompts the user to enter the Node.js version to use for the project.  
 
@@ -569,7 +643,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L280-L336)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L264-L320)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -589,7 +663,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L363-L369)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L347-L353)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -604,7 +678,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L347-L353)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L331-L337)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -619,7 +693,7 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L190-L217)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L174-L201)
 
 Prompts the user to enter the Python version to use for the project.  
 
@@ -636,7 +710,7 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L232-L251)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L216-L235)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -653,7 +727,7 @@ The provided answer can be queried in source template files via the VAR_PROJECT_
 ---
 
 ## **form_r_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L88-L95)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/r/init.sh#L68-L75)
 
 Prompts the user to enter the R version to use for the project.  
 
@@ -671,7 +745,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 ---
 
 ## **get_boolean_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1620-L1645)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1712-L1737)
 
 Gets the boolean property value for the specified key.  
 
@@ -713,7 +787,7 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1568-L1581)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1660-L1673)
 
 Gets the property value for the specified key.  
 
@@ -753,7 +827,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2646-L2670)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2870-L2900)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -762,6 +836,15 @@ The argument represents the variable key for which a var file might exist in the
 This function only loads the variable value from its corresponding file. It does not assign that (global) variable the loaded value. The assignment has to be done manually if necessary.  
 
 The loaded variable value is dumped to stdout. If no variable file can be found in the currently active init level directory, then the upper init levels are searched in reversed order, until the root init level is reached. If the root init level was reached and no suitable file can be found, then an empty string is dumped to stdout by this function.
+
+:warning:  
+**Deprecated:** Since 1.3.0 this function is deprecated. Use [load_var_from_file\(\)](#load_var_from_file) instead.
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The key of the substitution variable to load. |
 
 **Stdout:**
 
@@ -782,8 +865,53 @@ var_my_key="$(load_var MY_KEY)";
 
 ---
 
+## **load_var_from_file\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2952-L3008)
+
+Loads the variable value with the specified key from the corresponding substitution variable file.  
+
+The argument to this function represents the key of the substitution variable for which a var file should be loaded. The key can be specified in the complete format, i.e. with a 'VAR_'-prefix, or without that prefix. The variable key argument is case insensitive.  
+
+The loaded variable value is assigned to the [VAR_FILE_VALUE](#var_file_value) global variable. Usually, this is then subsequently used to assign the actual global substitution variable (see example below).  
+
+Variable files located in init levels always take precedence over equivalent variable files in shared var directories. Generally, the content of the first found applicable variable file is used. The search order depends on the currently active init level when this function is called. If no variable file can be found in the currently active init level directory, then the upper init levels are searched in reversed order, until the root init level is reached. Please note that all variable files within init levels must be placed in 'var' subdirectories of the underlying init level directories. If the root init level is reached and no suitable file can be found, then shared variable directories are searched. If still no applicable variable file is found, then the [VAR_FILE_VALUE](#var_file_value) global variable is set to an empty string.  
+
+Shared variable files may be overridden by addons resources.
+
+**Since:** 1.3.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The key of the substitution variable for which the value from a var file should be loaded. This is a mandatory argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If a substitution variable value file was found.  |
+| 1 | If no substitution variable file was found.  |
+
+**Globals:**
+
+|      |              |
+|:-----|:-------------|
+| [VAR_FILE_VALUE](#var_file_value) | Holds the string value of the found substitution variable file. Might be empty if no var file was found. Is set by this function. |
+| [CURRENT_LVL_PATH](#current_lvl_path) | The absolute path to the currently active init level directory.  |
+
+**Examples:**
+
+```bash
+load_var_from_file "MY_KEY";
+var_my_key="$VAR_FILE_VALUE";
+```
+
+
+---
+
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L437-L444)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L472-L479)
 
 Prints an ERROR level statement on stdout.  
 
@@ -803,7 +931,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L398-L404)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L433-L439)
 
 Prints an INFO level statement on stdout.  
 
@@ -823,7 +951,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L417-L424)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L452-L459)
 
 Prints a WARNING level statement on stdout.  
 
@@ -843,7 +971,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L724-L746)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L759-L781)
 
 Creates a hyperlink from the specified URL.  
 
@@ -882,7 +1010,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3450-L3526)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3945-L4021)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -914,7 +1042,7 @@ proceed_next_level "my_level_dir";
 ---
 
 ## **project_init_copy\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2024-L2089)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2135-L2200)
 
 Copies all project source template files to the project target directory.  
 
@@ -943,7 +1071,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2881-L2972)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3249-L3340)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -975,7 +1103,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2987-L3049)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3475-L3544)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -992,7 +1120,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2389-L2479)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2507-L2597)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
@@ -1038,7 +1166,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2506-L2519)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2624-L2637)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -1071,7 +1199,7 @@ logI "Hi ${name}! Nice to meet you.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2568-L2614)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2686-L2732)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
@@ -1124,7 +1252,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3123-L3143)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3618-L3638)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1153,13 +1281,15 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2718-L2847)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3057-L3215)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
 This function will go through every file listed in the $CACHE_ALL_FILES global variable, find all occurrences of the substitution variable and replace them with the specified value. The variable key can be specified in its full canonical form or in an abbreviated form without the "VAR_"-prefix.  
 
-The variable value can be any arbitrary string, including an empty string. Using an empty string will effectively remove the variable from the file (replacing it with nothing). If the variable key corresponds to the only characters on the respective line, then that entire line is removed from the underlying file. If only the variable key is specified, then this function will try to load the variable value from the corresponding var file by means of the [load_var\(\)](#load_var) function. If such a file does not exist, then the variable value is set to the empty string, thus potentially removing the entire line containing the variable from the underlying source file. Therefore, if a variable should be explicitly replaced by an empty string, regardless of any var file, then the value argument ($2) must be specified as an empty string.  
+The variable value can be any arbitrary string, including an empty string. Using an empty string will effectively remove the variable from the file (replacing it with nothing). If the variable key corresponds to the only characters on the respective line, then that entire line is removed from the underlying file.  
+
+If only the variable key is specified, then this function will try to load the variable value from the corresponding var file by means of the [load_var_from_file\(\)](#load_var_from_file) function. If such a file does not exist, then the variable value is set to the empty string, thus potentially removing the entire line containing the variable from the underlying source file. Therefore, if a variable should be explicitly replaced by an empty string, regardless of any var file, then the value argument ($2) must be specified as an empty string.  
 
 Besides the key and value, a third argument can be passed to this function. That argument represents the file ending by which all present files in the $CACHE_ALL_FILES global variable will be filtered by. That way, it is possible to replace the same variable with different values in different files. Only one file ending can be specified in each function call. A full file name (e.g. Readme.txt) may also be used as such an argument.
 
@@ -1190,7 +1320,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3203-L3259)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3698-L3754)
 
 Prompts the user to select the next init directory.  
 
@@ -1223,7 +1353,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3290-L3413)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3785-L3908)
 
 Shows the form question for the project type selection.  
 
@@ -1299,7 +1429,7 @@ function test_functionality() {
 ---
 
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L457-L459)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L492-L494)
 
 Adds a warning to the project initialization summary.  
 

@@ -99,7 +99,15 @@ Since v1.3.0 it is deprecated behaviour to place the substitution variable files
 
 ## Shared Source Templates
 
-* TODO
+*Since v1.3.0*  
+Project source templates that are used in more than one place can be put in a central location to make it easier to maintain. When source templates are shared, their content can be included in other source templates by using an include directive.  
+In order to share a source template file, you must create a '**share**' subdirectory under the root of your addon resource. All files under that directory are automatically shared across all project types. It is possible to create a deeper subdirectory structure inside that directory to better organise the shared files. Then inside other project source template files, any shared template file may be referenced by using an include directive. An include directive looks like this `${{INCLUDE:?}}`, where the '**?**' is the path to the file to include inside the '**share**' subdirectory.  
+An include directive can be placed anywhere in a source template file, however, it must always be on a separate line without any other text to the left or right of it, otherwise it is ignored.
+
+For example, let's say that you have a file which you would like to use in every project type as it contains some code or other information that is common to all of your projects. Let's say that you call that file '*myCommonFile.txt*'. Then place it under the 'share' subdirectory within your addon. Then in the sources of your project types where you want to include that file, also create a '*myCommonFile.txt*' file but instead of copy-pasting the content there, just write a single line: `${{INCLUDE:myCommonFile.txt}}`  
+When the underlying project is initialized, the 'myCommonFile.txt' file will then contain the content of the shared template.
+
+If the inclusion of some shared template file in an initialized project depends on some condition, then it is also possible to create the corresponding logic in code inside an init script and use the [copy_shared()](https://github.com/raven-computing/project-init/wiki/API-Reference-v1#copy_shared) function to perform the copying of the shared resource when appropriate.
 
 ## Declaring a Dependency
 

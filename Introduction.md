@@ -54,3 +54,9 @@ Lastly, the [project_init_process()](API-Reference-v1#project_init_process) func
 ### Substitution Variables
 
 One essential property of project source template files is that they can contains so called *substitution variables*. A substitution variable is a text pattern of the form ```${{VAR_?}}``` where the '**?**' is the identifying name of the corresponding substitution variable. For example, the substitution variable ```${{VAR_COPYRIGHT_HEADER}}``` is usually placed in source code template files and represents the copyright header for that source code file. It is replaced by the Project Init system, when a new project is initialized, with the actual text for the concrete copyright header applicable to the underlying source code file. Substitution variables can be placed anywhere in a project source template file. They are processed after the Project Init system has copied the template files from the corresponding init level *source* directory to the project target directory. All substitution variables are processed by calls to the [replace_var()](API-Reference-v1#replace_var) function.
+
+### Quickstart Functions
+
+*Since v1.4.0*  
+* TODO
+

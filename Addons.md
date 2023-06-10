@@ -258,6 +258,12 @@ As with programming languages supported by the base system, you must provide at 
 In init script for init level 1 you can use the [select_project_type()](API-Reference-v1#select_project_type) API function to have the Project Init system automatically search for project types and show the corresponding selection list to the user.
 
 
+## Quickstart Functions
+
+*Since v1.4.0*  
+* TODO
+
+
 ## Testing
 
 *Since v1.2.0*  

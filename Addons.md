@@ -389,7 +389,7 @@ Your test suite can run with an altered Project Init configuration. This can be 
 
 ### Testing Quickstart Functions
 
-Quickstart functions can be tested in the same way as project setups by init scripts. But instead of the [test_functionality_with()](API-Reference-v1#test_functionality_with) function, your test case code must use the [test_functionality_quickstart()](API-Reference-v1#test_functionality_quickstart) function and provide the name of the Quickstart to test. If the underlying Quickstart function uses for inputs, the call to *test_functionality_quickstart()* must also specify a test case parameter file so that answers can be provided during the test run. You can see an example of a test case for a Quickstart function [here](https://github.com/raven-computing/project-init/blob/v1-latest/addons/tests/test_func_quickstart_example.sh)
+Quickstart functions can be tested in the same way as project setups by init scripts. But instead of the [test_functionality_with()](API-Reference-v1#test_functionality_with) function, your test case code must use the [test_functionality_quickstart()](API-Reference-v1#test_functionality_quickstart) function and provide the name of the Quickstart to test. If the underlying Quickstart function uses for inputs, the call to *test_functionality_quickstart()* must also specify a test case parameter file so that answers can be provided during the test run. You can see an example of a test case for a Quickstart function [here](https://github.com/raven-computing/project-init/blob/v1-latest/addons/tests/test_func_quickstart_example.sh).
 
 ### Test Automation with GitHub Actions
 

@@ -58,5 +58,15 @@ One essential property of project source template files is that they can contain
 ### Quickstart Functions
 
 *Since v1.4.0*  
-* TODO
+The Quickstart functionality lets a user create and process files using Project Init functions without having to go through the entire main form of the program. It is not intended to create an entire new standalone project structure but rather generate individual files or directories to be used in an existing project or to otherwise automate certain file content creation steps in your workflow. 
+
+A Quickstart function is defined as a function in a *Bash* script. The name of the function specifies the name by which a user can use that Quickstart functionality. When invoking the `project-init` command, specify the Quickstart name preceded by an '@' character. This will instruct the Project Init tool to run the corresponding Quickstart function instead of going through the main project initialization form like when *project-init* is invoked without any arguments.
+
+For example, the following command will create a new file '*main.c*' containing a *main()* function in your current working directory:
+
+```bash
+project-init @main.c
+```
+
+Addons can define their own Quickstart functions and the setup for that is extremely easy. Form questions can still be shown in order to gather input from the user to make the output of a Quickstart function parameterizable. Most of the functionality provided by the main Project Init utilities can also be used in Quickstart functions. See the [Addons](Addons#quickstart-functions) section for more information.
 

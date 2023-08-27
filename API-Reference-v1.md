@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.4.1
+This document is the API reference for the Project Init system v1.4.2
 
 # **Exit Codes**
 
@@ -228,7 +228,7 @@ Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_fi
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4385-L4406)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4389-L4410)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -451,7 +451,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4462-L4465)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4466-L4469)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -1110,7 +1110,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4764-L4843)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4768-L4847)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -1203,7 +1203,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4287-L4356)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4291-L4360)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -1372,7 +1372,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4430-L4450)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4434-L4454)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1440,7 +1440,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4510-L4569)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4514-L4573)
 
 Prompts the user to select the next init directory.  
 
@@ -1473,7 +1473,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4601-L4727)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4605-L4731)
 
 Shows the form question for the project type selection.  
 

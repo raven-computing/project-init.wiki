@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.4.2
+This document is the API reference for the Project Init system v1.4.3
 
 # **Exit Codes**
 
@@ -688,7 +688,7 @@ The project source files responsible for the Docker integration should reside in
 ---
 
 ## **form_java_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L193-L217)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L197-L221)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -706,7 +706,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_java_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L125-L133)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/java/init.sh#L129-L137)
 
 Prompts the user to enter the Java version to use for the project.  
 

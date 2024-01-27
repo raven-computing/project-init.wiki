@@ -227,6 +227,11 @@ The *after-init-hook* is executed by the Project Init system at the end after th
 
 To add an after-init-hook to your addon, add a text file named '**after-init-hook.sh**' to the root of your addon resource directory. Make sure the file is marked as executable. It will then be executed in a shell subprocess by the Project Init system after a new project was initialized. Please note that the script code of the after-init-hook does not have access to the Project Init API, nor to any defined global variable of the Project Init system except the **$VAR_PROJECT_DIR** global variable, which will be set to the path to the directory of the newly initialized project. The current working directory will be set to the root directory of the addon resource. Both *stdout* and *stderr* will be redirected to */dev/null*, so you cannot use an after-init-hook to print something to the user's terminal.
 
+### User-Defined After-Init-Hook
+
+*Since v1.5.0*  
+An *after-init-hook* which is specific to the underlying user and not part of an addon resource directly.
+
 ## Add Custom Licenses
 
 Adding additional licenses the user can choose from is quite easy. In the root of your addon resource directory create a subdirectory named '**licenses**'. Then for each additional license, create a subdirectory under '*licenses*'. You can name the subdirectories whatever you want. The order of the licenses as displayed in the selection list of the prompt shown to the user is determined by the directory names.

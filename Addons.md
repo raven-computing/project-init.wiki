@@ -135,6 +135,11 @@ sys.dependencies.onmissing.fail=false
 
 Please note that a user will still get a warning message for a missing dependency but the Project Init system will otherwise proceed normally. If you are the author of the addon resource, it is your responsibility to ensure that your addon code safely handles the case of a missing dependency.
 
+## Loading Common Code
+
+*Since v1.5.0*  
+Your addon might have code which is common to all init scripts and Quickstart functions. If that's the case, then it makes sense to place that code into a separate library script file to make the addon more maintainable. You can then instruct Project Init to automatically load the code in that library file once the addon resource has loaded.
+
 ## Appearance
 
 Your addon can change some aspects of the appearance of the Project Init program. Mainly the icon and text that is shown at the beginning can be adjusted to fit your brand and information.

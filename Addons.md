@@ -230,7 +230,15 @@ To add an after-init-hook to your addon, add a text file named '**after-init-hoo
 ### User-Defined After-Init-Hook
 
 *Since v1.5.0*  
-An *after-init-hook* which is specific to the underlying user and not part of an addon resource directly.
+An *after-init-hook* which is specific to the underlying user and not part of an addon resource directly. This allows each user to specify his own hook which gets automatically executed after a new project is initialized. To declare your own after-init-hook, put the following line inside your own **project.properties** file, i.e. the one in your own home directory:
+
+```properties
+sys.user.hook.afterinit=myhook.sh
+```
+
+This will instruct Project Init to execute the *myhook.sh* shell script every time a new project is initialized. The property value is interpreted as a path, relative to your home directory. It must not denote an absolute path. The specified script must exist, it must be executable and it must be owned by your user. This does not necessarily require that an addon is active. Your user-defined hook is independent from any addon. In the case an addon is active and has also declared an after-init-hook, your user-defined hook is executed **after** the one from the addon.
+
+The script of your hook will be executed in a shell subprocess by the Project Init system. The script code does not have access to the Project Init API, nor to any defined global variable other than the **$VAR_PROJECT_DIR** global variable, which will be set to the path to the directory of the newly initialized project. Additionally, the **PROJECT_INIT_QUICKSTART_REQUESTED** global variable will be available to your hook and set either to 'true' or 'false', depending on whether the user has requested a Quickstart or not. In the case of a Quickstart, the **$VAR_PROJECT_DIR** global variable will be set to the user's current working directory when he used the Quickstart. The current working directory of the executed hook will always be set to your user's $HOME directory. Both *stdout* and *stderr* will be redirected to */dev/null*, so you cannot use your custom after-init-hook to print something to the user's terminal.
 
 ## Add Custom Licenses
 

@@ -138,7 +138,13 @@ Please note that a user will still get a warning message for a missing dependenc
 ## Loading Common Code
 
 *Since v1.5.0*  
-Your addon might have code which is common to all init scripts and Quickstart functions. If that's the case, then it makes sense to place that code into a separate library script file to make the addon more maintainable. You can then instruct Project Init to automatically load the code in that library file once the addon resource has loaded.
+Your addon might have code which is common to all init scripts and Quickstart functions. If that's the case, then it makes sense to place that code into a separate library script file to make the addon more maintainable. You can then instruct Project Init to automatically load the code in that library file once the addon resource has loaded. To declare such a script file, add the following line in the **project.properties** configuration file of your addon:
+
+```properties
+sys.addon.code.load=mylibs.sh
+```
+
+This will instruct Project Init to load the script file *mylibs.sh* into the global namespace once your addon resource becomes available. The property value is interpreted as a path, relative to your addon's source tree root. Since the file is directly loaded, i.e. sourced, into the global namespace, care must be taken by an addon not to cause any collisions of symbol names. Since the script file is sourced, the shell code inside it is executed. We therefore highly recommend to only place functions and reused global variables inside such a file and to generally treat it as a common library file for your addon.
 
 ## Appearance
 

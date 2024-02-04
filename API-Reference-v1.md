@@ -1283,7 +1283,7 @@ Primary processing function for the quickstart mode.
 
 This function handles the execution of one or more requested Quickstart functions. This is the default implementation for handling Quickstarts. In the case of an encountered error, this function might exit the process by means of the [failure\(\)](#failure) function. All return values from called Quickstart functions are handled by this function.  
 
-# **WARNING:**  
+**WARNING:**  
 
 This API function should **NOT** be called by an addon. An addon is part of an already initialized lifecycle. This API function is only intended to be used for providers of specialised Project Init implementations, e.g. providers with a specialised main form implementation. Normal users and organisations wishing to adapt and extend the default Project Init implementation should do so by using the addon mechanism. Normally, there is no need for an external consumer of Project Init to provide his own lifecycle or main form implementation. Only use this function if you know what you are doing.
 

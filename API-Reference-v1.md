@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.5.0
+This document is the API reference for the Project Init system v1.5.1
 
 # **Exit Codes**
 
@@ -228,7 +228,7 @@ Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_fi
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4681-L4702)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4682-L4703)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -451,7 +451,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4758-L4761)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4759-L4762)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -540,7 +540,7 @@ copy_shared "copy/this/shared/res" "to/this/path/in/my/project";
 ---
 
 ## **expand_namespace_directories\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4813-L4909)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4814-L4910)
 
 Expands one or more namespace template directories to have the specified directory layout.  
 
@@ -703,7 +703,7 @@ The provided answer can be queried in source template files via the VAR_CPP_VERS
 ---
 
 ## **form_docker_integration\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libform.sh#L487-L523)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libform.sh#L535-L571)
 
 Prompts the user to enter whether he wants Docker integration.  
 
@@ -780,7 +780,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L318-L346)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L328-L356)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -800,7 +800,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L373-L379)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L383-L389)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -815,7 +815,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L357-L363)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L367-L373)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -830,7 +830,7 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L188-L202)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L198-L212)
 
 Prompts the user to enter the Python version to use for the project.  
 
@@ -847,7 +847,7 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L233-L245)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L243-L255)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -1147,7 +1147,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5217-L5300)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5218-L5301)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -1260,7 +1260,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4579-L4652)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4579-L4653)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -1405,12 +1405,12 @@ function _my_validation_name() {
 
 logI "What's your name?";
 read_user_input_text;
-name=$USER_INPUT_ENTERED_TEXT;
+name="$USER_INPUT_ENTERED_TEXT";
 logI "Hi ${name}! Nice to meet you.";
 
 logI "What's the name of the other person?";
 read_user_input_text _my_validation_name;
-other_name=$USER_INPUT_ENTERED_TEXT;
+other_name="$USER_INPUT_ENTERED_TEXT";
 logI "So, the other person's name is ${other_name}.";
 ```
 
@@ -1469,7 +1469,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4726-L4746)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4727-L4747)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1537,7 +1537,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4954-L5016)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4955-L5017)
 
 Prompts the user to select the next init directory.  
 
@@ -1570,7 +1570,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5048-L5180)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5049-L5181)
 
 Shows the form question for the project type selection.  
 

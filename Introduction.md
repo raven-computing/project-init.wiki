@@ -45,7 +45,7 @@ Once the program execution flow has reached the end of a leaf init script, that 
 * [project_init_license()](API-Reference-v1#project_init_license)
 * [project_init_process()](API-Reference-v1#project_init_process)
 
-The [project_init_copy()](API-Reference-v1#project_init_copy) function copies all files from the project source template to the project target directory where the new projetc should be initialized in and sets an internal data structure to keep track of the copied files.  
+The [project_init_copy()](API-Reference-v1#project_init_copy) function copies all files from the project source template to the project target directory where the new project should be initialized in and sets an internal data structure to keep track of the copied files.  
 
 The [project_init_license()](API-Reference-v1#project_init_license) function sets up the license files based on the software license selected by the user. It also takes care of creating the copyright headers in source code files.
 

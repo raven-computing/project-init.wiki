@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.6.1
+This document is the API reference for the Project Init system v1.7.0
 
 # **Exit Codes**
 
@@ -28,21 +28,21 @@ Contains the absolute path to the directory of the current active init level. As
 ---
 
 ## **FORM_PROJECT_TYPE_DIR**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L302)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L317)
 
 The path to the directory of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
 
 ---
 
 ## **FORM_PROJECT_TYPE_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L296)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L311)
 
 The name of the project type selected by the user. This global var holds one of the two results of the [select_project_type\(\)](#select_project_type) function.
 
 ---
 
 ## **FORM_QUESTION_ID**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L314)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L329)
 
 The identifier of the question for which form input is requested. This variable can be set before calling the [read_user_input_selection\(\)](#read_user_input_selection) , [read_user_input_text\(\)](#read_user_input_text) or [read_user_input_yes_no\(\)](#read_user_input_yes_no) function to make the form question that follows assignable by a unique identifier. Currently, this is only used during testing. When a value is set before calling any of the aforementioned functions, it instructs those functions to read the user-provided answer from a prepared internal data structure.
 
@@ -51,7 +51,7 @@ The identifier of the question for which form input is requested. This variable 
 ---
 
 ## **HYPERLINK_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L344)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L359)
 
 Holds the value computed and set by the [make_hyperlink\(\)](#make_hyperlink) function. The string value might contain terminal escape codes.
 
@@ -90,7 +90,7 @@ Indicates whether the running version of the Project Init system is a developmen
 ---
 
 ## **PROJECT_INIT_LICENSE_FILE_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L368)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L383)
 
 The name of the file which is generated for the legal text of the selected license. A new value can be set to this variable to change the file name.
 
@@ -99,7 +99,7 @@ The name of the file which is generated for the legal text of the selected licen
 ---
 
 ## **PROJECT_INIT_QUICKSTART_REQUESTED**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L376)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L391)
 
 Indicates whether the user has requested a quickstart. Is either true or false. This variable must be regarded as read-only.
 
@@ -108,7 +108,7 @@ Indicates whether the user has requested a quickstart. Is either true or false. 
 ---
 
 ## **PROJECT_INIT_SUCCESS_MESSAGE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L360)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L375)
 
 The message to show when a project is successfully initialized. This text is shown in the terminal and in the desktop notification. A new value can be set to this variable to change the success message.
 
@@ -117,7 +117,7 @@ The message to show when a project is successfully initialized. This text is sho
 ---
 
 ## **PROJECT_INIT_USED_SOURCE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L387)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L402)
 
 Indicates the path to the project source template directory used to initialize a new project. This variable is only set after project initialization process has started and the source template files have been copied to the project target directory by means of the [project_init_copy\(\)](#project_init_copy) function. This variable must be regarded as read-only.
 
@@ -133,7 +133,7 @@ Holds the version identifier of the Project Init system. The format is 'major.mi
 ---
 
 ## **PROPERTY_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L337)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L352)
 
 Holds the property value set by the [get_property\(\)](#get_property) and [get_boolean_property\(\)](#get_boolean_property) functions.
 
@@ -173,21 +173,21 @@ The status code a Quickstart function should return in the case of a successful 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L323)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L338)
 
 Holds the name of the directory representing the next init level that was selected by the user. Please note that this is not the absolute path to the selected directory, but rather only the name of the directory within the filesystem. Represents the first return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
 ---
 
 ## **SELECTED_NEXT_LEVEL_DIR_NAME**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L332)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L347)
 
 Holds the display name of the directory that was selected by the user. This is not the directory name on the filesystem, but rather the name as it is shown to the user within the form, i.e. as specified by the accompanying 'name.txt' file. Represents the second return value of the [select_next_level_directory\(\)](#select_next_level_directory) function.
 
 ---
 
 ## **SUPPRESS_DEPRECATION_WARNING**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L399)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L414)
 
 Can be set to `true` in order to suppress the printing of a deprecation warning for the next call of any deprecated function. This variable is automatically reset to `false` by a deprecated function once it returns. Thus, code using deprecated functions must set this variable before each call if deprecation warnings should be suppressed for all of them. Please note that the automatic reset of the variable value only applies if the underlying deprecated function is called within the same shell environment.
 
@@ -204,15 +204,33 @@ The path of the current working directory of the user when he started Project In
 
 ---
 
+## **USER_INPUT_DEFAULT_INDEX**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L299)
+
+Used by the [read_user_input_selection\(\)](#read_user_input_selection) function to determine the zero-based index of the item to use by default when a user does not provide an answer in the item selection prompt.
+
+**Since:** 1.7.0
+
+---
+
+## **USER_INPUT_DEFAULT_TEXT**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L283)
+
+Used by the [read_user_input_text\(\)](#read_user_input_text) function to determine the text value to use by default when a user does not provide an answer in the text prompt.
+
+**Since:** 1.7.0
+
+---
+
 ## **USER_INPUT_ENTERED_BOOL**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L290)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L305)
 
 Contains the boolean user answer of the yes/no question from the last call to the [read_user_input_yes_no\(\)](#read_user_input_yes_no) function. This variable contains either true or false.
 
 ---
 
 ## **USER_INPUT_ENTERED_INDEX**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L284)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L291)
 
 Contains the selection index of the user choice from the last call to the [read_user_input_selection\(\)](#read_user_input_selection) function. Please note that this index is always zero-based, even when the selection numbers shown to the user within the form selections exhibit a different behaviour.
 
@@ -226,7 +244,7 @@ Contains the user-entered string from the last call to the [read_user_input_text
 ---
 
 ## **VAR_FILE_VALUE**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L352)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L367)
 
 Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_file) function. The string value might contain arbitrary characters, including special characters. It might be empty if no corresponding var file was found.
 
@@ -237,7 +255,7 @@ Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_fi
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4904-L4925)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4955-L4976)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -460,7 +478,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4981-L4984)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5032-L5035)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -475,7 +493,7 @@ Clears all set language versions and their corresponding labels from the list of
 ---
 
 ## **copy_resource\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3733-L3837)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3784-L3888)
 
 Copies a template resource to the destination path.  
 
@@ -514,7 +532,7 @@ copy_resource "copy/this/res" "to/this/path/in/my/project";
 ---
 
 ## **copy_shared\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3870-L3932)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3921-L3983)
 
 Loads a shared template resource and copies it to the destination path.  
 
@@ -549,7 +567,7 @@ copy_shared "copy/this/shared/res" "to/this/path/in/my/project";
 ---
 
 ## **expand_namespace_directories\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5036-L5132)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5087-L5183)
 
 Expands one or more namespace template directories to have the specified directory layout.  
 
@@ -585,7 +603,7 @@ expand_namespace_directories "raven/sample/stuff" "src/main/ns_template_dir";
 ---
 
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L812-L875)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L827-L890)
 
 Prints a statement indicating a failed operation.  
 
@@ -605,7 +623,7 @@ Error information.
 ---
 
 ## **find_all_files\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2817-L2836)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2832-L2851)
 
 Finds all files to be processed by the project initialization operation.  
 
@@ -789,7 +807,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L328-L356)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L329-L357)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -809,7 +827,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L383-L389)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L384-L390)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -824,7 +842,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L367-L373)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L368-L374)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -839,7 +857,7 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L198-L212)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L198-L213)
 
 Prompts the user to enter the Python version to use for the project.  
 
@@ -856,7 +874,7 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L243-L255)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L244-L256)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -891,7 +909,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 ---
 
 ## **get_boolean_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2044-L2069)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2059-L2084)
 
 Gets the boolean property value for the specified key.  
 
@@ -933,7 +951,7 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1992-L2005)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2007-L2020)
 
 Gets the property value for the specified key.  
 
@@ -973,7 +991,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3970-L4000)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4021-L4051)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -1012,7 +1030,7 @@ var_my_key="$(load_var MY_KEY)";
 ---
 
 ## **load_var_from_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4052-L4108)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4103-L4159)
 
 Loads the variable value with the specified key from the corresponding substitution variable file.  
 
@@ -1057,7 +1075,7 @@ var_my_key="$VAR_FILE_VALUE";
 ---
 
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L604-L611)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L619-L626)
 
 Prints an ERROR level statement on stdout.  
 
@@ -1077,7 +1095,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L565-L571)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L580-L586)
 
 Prints an INFO level statement on stdout.  
 
@@ -1097,7 +1115,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L584-L591)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L599-L606)
 
 Prints a WARNING level statement on stdout.  
 
@@ -1117,7 +1135,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L957-L979)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L972-L994)
 
 Creates a hyperlink from the specified URL.  
 
@@ -1156,7 +1174,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5440-L5523)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5491-L5574)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -1188,7 +1206,7 @@ proceed_next_level "my_level_dir";
 ---
 
 ## **project_init_copy\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2867-L2936)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2882-L2951)
 
 Copies all project source template files to the project target directory.  
 
@@ -1217,7 +1235,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_copyright_headers\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4510-L4554)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4561-L4605)
 
 Processes the copyright information for created project files.  
 
@@ -1248,7 +1266,7 @@ project_init_copyright_headers "Apache License 2.0";
 ---
 
 ## **project_init_finish\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2544-L2606)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2559-L2621)
 
 Finish function for the Project Init system.  
 
@@ -1268,7 +1286,7 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4588-L4658)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4639-L4709)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -1300,7 +1318,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4801-L4875)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4852-L4926)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -1317,7 +1335,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **project_init_process_quickstart\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2630-L2693)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2645-L2708)
 
 Primary processing function for the quickstart mode.  
 
@@ -1331,7 +1349,7 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **project_init_start\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2458-L2518)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2473-L2533)
 
 Startup function for the Project Init system.  
 
@@ -1357,15 +1375,17 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3366-L3473)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3390-L3513)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
 This function can be used to present a pick list to the user and get the index of the selected item. The chosen index will be saved in the [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) global variable. The saved index is zero-based and represents a numeric type.  
 
-The entered input of the user is checked for validity. In the case of an invalid input, such as an out of range selection number, this function will let the user reenter his answer until he provides a valid input or otherwise cancels the program. When in test mode and an invalid answer is provided, then this function exits the program by means of the [failure\(\)](#failure) function.  
+The entered input of the user is checked for validity. In the case of an invalid input, such as an out of range selection number, this function will let the user reenter his answer until he provides a valid input or otherwise cancels the program.  
 
-A special case for the selection item is the occurrence of the "None" string. If the last specified item equals "None", then if the user chooses that item the [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) variable will be set to an empty string.
+A special case for the selection item is the occurrence of the "None" string. If the last specified item equals "None", then if the user chooses that item the [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) variable will be set to an empty string.  
+
+Since 1.7.0 a caller can use the [USER_INPUT_DEFAULT_INDEX](#user_input_default_index) variable to specify a default item for the case in which the user does not enter anything when prompted and simply hits enter.
 
 **Arguments:**
 
@@ -1381,19 +1401,22 @@ A selection list is printed.
 
 |      |              |
 |:-----|:-------------|
-| 0 | In the case of a valid item selection.  |
+| 0 | In the case of a valid item selection made by the user.  |
+| 1 | In the case of a default item selection due to the user having hit enter.  |
 
 **Globals:**
 
 |      |              |
 |:-----|:-------------|
-| [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) | Will be set by this function to contain the zero-based index of the item selected by the user.  |
+| [USER_INPUT_ENTERED_INDEX](#user_input_entered_index) | Will be set by this function to contain the zero-based index of the item selected by the user, or the default index if specified. |
+| [USER_INPUT_DEFAULT_INDEX](#user_input_default_index) | Can be set by the caller to contain the zero-based index of the item which should be selected by default if the user does not enter anything when prompted.  |
 
 **Examples:**
 
 ```bash
 my_list=("Item A" "Item B" "Item C");
 logI "Choose an item out of the list:";
+USER_INPUT_DEFAULT_INDEX=1; # Default to "Item B"
 read_user_input_selection "${my_list[@]}";
 index=$USER_INPUT_ENTERED_INDEX;
 logI "Selected Item: ${my_list[index]}";
@@ -1403,7 +1426,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3531-L3573)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3579-L3625)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -1411,7 +1434,7 @@ This function can be used to get text input from the user. The entered text will
 
 If this function is called with no arguments, then the entered input of the user is not checked for any kind of validity or pattern. If the acceptable text should be constrained further, then this can be done by specifying an input validation function as the first argument. Such a validation function, if provided, will be called by this function after the user has submitted his answer. The user input is provided to the validation function as the first argument. The validation function should then validate the user input according to the underlying use case and return either 0 (zero) if the input is deemed valid, or non-zero if the input is deemed invalid. In the case of an invalid input, the user is prompted again to provide a new input. This process repeats until a valid input is provided by the user or the program is terminated or cancelled. It is recommended that a validation function logs some information in the case of a detected invalid input such that a user is informed about the cause of the invalidity.  
 
-When in test mode and an invalid answer is provided, then this function exits the program by means of the [failure\(\)](#failure) function.
+Since 1.7.0 a caller can use the [USER_INPUT_DEFAULT_TEXT](#user_input_default_text) variable to specify a default value for the case in which the user does not enter anything when prompted and simply hits enter. When the default value applies, a validation function is not used and the [USER_INPUT_ENTERED_TEXT](#user_input_entered_text) variable is assigned the default value as is.
 
 **Arguments:**
 
@@ -1424,12 +1447,14 @@ When in test mode and an invalid answer is provided, then this function exits th
 |      |              |
 |:-----|:-------------|
 | 0 | In the case of a valid text input.  |
+| 1 | In the case of a default text value due to non-provided input by the user.  |
 
 **Globals:**
 
 |      |              |
 |:-----|:-------------|
-| [USER_INPUT_ENTERED_TEXT](#user_input_entered_text) | Will be set by this function to contain the text entered by the user.  |
+| [USER_INPUT_ENTERED_TEXT](#user_input_entered_text) | Will be set by this function to contain the text entered by the user, or the default value if specified. |
+| [USER_INPUT_DEFAULT_TEXT](#user_input_default_text) | Can be set by the caller to contain the text value which should be assigned by default if the user does not enter anything when prompted.  |
 
 **Examples:**
 
@@ -1444,6 +1469,7 @@ function _my_validation_name() {
 }
 
 logI "What's your name?";
+USER_INPUT_DEFAULT_TEXT="Hans";
 read_user_input_text;
 name="$USER_INPUT_ENTERED_TEXT";
 logI "Hi ${name}! Nice to meet you.";
@@ -1458,13 +1484,13 @@ logI "So, the other person's name is ${other_name}.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3623-L3685)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3674-L3736)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
 This function can be used to get a boolean input from the user. The entered text will be processed as a boolean and then saved in the [USER_INPUT_ENTERED_BOOL](#user_input_entered_bool) global variable. The saved value will represent the type bool.  
 
-The entered input of the user is checked for validity, i.e. whether the entered text represents or can be converted to a valid boolean. If the entered input is invalid, then this function will let the user reenter his answer until he provides a valid input or otherwise cancels the program. When in test mode and an invalid answer is provided, then this function exits the program by means of the [failure\(\)](#failure) function.  
+The entered input of the user is checked for validity, i.e. whether the entered text represents or can be converted to a valid boolean. If the entered input is invalid, then this function will let the user reenter his answer until he provides a valid input or otherwise cancels the program.  
 
 Supported text values for the boolean value of true: "true", "yes", "y", "1"  
 
@@ -1509,7 +1535,7 @@ fi
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4949-L4969)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5000-L5020)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1538,7 +1564,7 @@ remove_lang_version "17";
 ---
 
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4157-L4329)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4208-L4380)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -1577,7 +1603,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5177-L5239)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5228-L5290)
 
 Prompts the user to select the next init directory.  
 
@@ -1610,7 +1636,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5271-L5403)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5322-L5454)
 
 Shows the form question for the project type selection.  
 
@@ -1732,7 +1758,7 @@ function test_functionality() {
 ---
 
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L624-L626)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L639-L641)
 
 Adds a warning to the project initialization summary.  
 

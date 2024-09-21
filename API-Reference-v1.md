@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.7.0
+This document is the API reference for the Project Init system v1.7.1
 
 # **Exit Codes**
 
@@ -1676,7 +1676,7 @@ selected_dir="$FORM_PROJECT_TYPE_DIR";
 ---
 
 ## **test_functionality_quickstart\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L307-L334)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L308-L345)
 
 Executes a functionality test run for the specified Quickstart function.  
 
@@ -1721,7 +1721,7 @@ function test_functionality() {
 ---
 
 ## **test_functionality_with\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L231-L258)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L231-L259)
 
 Executes a functionality test run with the specified test parameters.  
 

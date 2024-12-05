@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.7.2
+This document is the API reference for the Project Init system v1.7.3
 
 # **Exit Codes**
 

@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.7.6
+This document is the API reference for the Project Init system v1.8.0
 
 # **Exit Codes**
 
@@ -255,7 +255,7 @@ Holds the value loaded and set by the [load_var_from_file\(\)](#load_var_from_fi
 # **Functions**
 
 ## **add_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4957-L4978)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5200-L5209)
 
 Adds the specified language standard version and its corresponding label to the list of supported language versions.  
 
@@ -281,6 +281,42 @@ This function can be called by init code to specify that a particular project do
 add_lang_version "99" "C99";
 add_lang_version "17" "C++17";
 add_lang_version "8" "Java8";
+```
+
+
+---
+
+## **append_file\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5985-L6028)
+
+Appends text to a file within the project target directory.  
+
+The file to append to is specified by the first argument. The path is interpreted as relative to the project target directory. The content to append is specified by the second argument.  
+
+When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before a file can be appended to. If the specified file already exists, then the specified content is appended to the end of it. If it does not already exist, it is created first.  
+
+When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. If the specified file already exists, it is only modified if it was previously created by a Quickstart function, otherwise the entire Quickstart operation is cancelled by this function. The file is created first if it does not already exists.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the source file to append to in the project target directory. The path must not be absolute. This is a mandatory argument. |
+| $2 | The file content to append to the specified file. Can be an empty string or omitted. This is an optional argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the append operation was successful.  |
+| 1 | If the append operation to the specified file has failed.  |
+
+**Examples:**
+
+```bash
+append_file "src/project_file.txt" "The-file-content-to-append";
 ```
 
 
@@ -478,7 +514,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5034-L5037)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5259-L5262)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -493,7 +529,7 @@ Clears all set language versions and their corresponding labels from the list of
 ---
 
 ## **copy_resource\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3786-L3890)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3880-L3963)
 
 Copies a template resource to the destination path.  
 
@@ -532,7 +568,7 @@ copy_resource "copy/this/res" "to/this/path/in/my/project";
 ---
 
 ## **copy_shared\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3923-L3985)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3996-L4025)
 
 Loads a shared template resource and copies it to the destination path.  
 
@@ -566,8 +602,45 @@ copy_shared "copy/this/shared/res" "to/this/path/in/my/project";
 
 ---
 
+## **directory_exists\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5852-L5870)
+
+Checks whether a directory exists within the project target directory.  
+
+The file path argument is interpreted as relative to the project target directory. When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before this check can be done. When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. This function only checks for directory files and will report nonexistence for a file of any other file type.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the directory to check under the project target directory. The path must not be absolute. This is a mandatory argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the specified directory exists.  |
+| 1 | If the specified directory does not exist.  |
+
+**Examples:**
+
+```bash
+if directory_exists "myfolder/other_subfolder"; then
+  echo "Directory does exist";
+fi
+
+if ! directory_exists "tests"; then
+  echo "Tests directory not found";
+fi
+```
+
+
+---
+
 ## **expand_namespace_directories\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5089-L5185)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5314-L5383)
 
 Expands one or more namespace template directories to have the specified directory layout.  
 
@@ -603,7 +676,7 @@ expand_namespace_directories "raven/sample/stuff" "src/main/ns_template_dir";
 ---
 
 ## **failure\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L829-L892)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L896-L959)
 
 Prints a statement indicating a failed operation.  
 
@@ -622,8 +695,45 @@ Error information.
 
 ---
 
+## **file_exists\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5801-L5819)
+
+Checks whether a regular file exists within the project target directory.  
+
+The file path argument is interpreted as relative to the project target directory. When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before this check can be done. When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. This function only checks for regular files and will report nonexistence for a file of any other file type.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the regular file to check in the project target directory. The path must not be absolute. This is a mandatory argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the specified regular file exists.  |
+| 1 | If the specified regular file does not exist.  |
+
+**Examples:**
+
+```bash
+if file_exists "myfolder/my_src_file.txt"; then
+  echo "File does exist";
+fi
+
+if ! file_exists "main.py"; then
+  echo "Main file does not exist";
+fi
+```
+
+
+---
+
 ## **find_all_files\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2834-L2853)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2922-L2941)
 
 Finds all files to be processed by the project initialization operation.  
 
@@ -635,7 +745,7 @@ This function should be called every time the files in the project target direct
 ---
 
 ## **form_c_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L80-L91)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L97-L108)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -653,7 +763,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_c_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L56-L63)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/c/init.sh#L73-L80)
 
 Prompts the user to enter the C version to use for the project.  
 
@@ -671,7 +781,7 @@ The provided answer can be queried in source template files via the VAR_C_VERSIO
 ---
 
 ## **form_cpp_binary_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L99-L110)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L135-L146)
 
 Prompts the user to enter the name of the produced binary file name (without possible platform-dependent file extension).  
 
@@ -689,7 +799,7 @@ The provided answer can be queried in source template files via the VAR_ARTIFACT
 ---
 
 ## **form_cpp_namespace\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L183-L226)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L219-L262)
 
 Prompts the user to enter the namespace that is used by the project code.  
 
@@ -712,7 +822,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_cpp_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L75-L82)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/cpp/init.sh#L111-L118)
 
 Prompts the user to enter the C++ version to use for the project.  
 
@@ -807,7 +917,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L329-L357)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L322-L350)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -827,7 +937,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L384-L390)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L377-L383)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -842,7 +952,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L368-L374)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L361-L367)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -857,9 +967,11 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L198-L213)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L184-L206)
 
-Prompts the user to enter the Python version to use for the project.  
+Prompts the user to select the Python version to use for the project.  
+
+In version 1.8.0 this was changed from free text input to a selection. Since then the 'python.version.min.default' property can be used to set a default value for the selection, which will be used if the user does not enter a value.  
 
 The provided answer can be queried in source template files via the VAR_PYTHON_VERSION substitution variable. The associated shell global variable is set by this function.
 
@@ -874,7 +986,7 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L244-L256)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L237-L249)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -909,7 +1021,7 @@ The provided answer can be queried in source template files via the VAR_R_VERSIO
 ---
 
 ## **get_boolean_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2061-L2086)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2149-L2174)
 
 Gets the boolean property value for the specified key.  
 
@@ -951,7 +1063,7 @@ echo "The (default) boolean value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **get_property\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2009-L2022)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2097-L2110)
 
 Gets the property value for the specified key.  
 
@@ -991,7 +1103,7 @@ echo "The (default) value of 'my.prop.key' is '$PROPERTY_VALUE'";
 ---
 
 ## **load_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4023-L4053)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4063-L4093)
 
 Loads the variable value with the specified key from the corresponding var file.  
 
@@ -1030,7 +1142,7 @@ var_my_key="$(load_var MY_KEY)";
 ---
 
 ## **load_var_from_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4105-L4161)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4145-L4195)
 
 Loads the variable value with the specified key from the corresponding substitution variable file.  
 
@@ -1075,7 +1187,7 @@ var_my_key="$VAR_FILE_VALUE";
 ---
 
 ## **logE\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L619-L626)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L623-L630)
 
 Prints an ERROR level statement on stdout.  
 
@@ -1095,7 +1207,7 @@ An ERROR level statement.
 ---
 
 ## **logI\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L580-L586)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L584-L590)
 
 Prints an INFO level statement on stdout.  
 
@@ -1115,7 +1227,7 @@ An INFO level statement.
 ---
 
 ## **logW\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L599-L606)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L603-L610)
 
 Prints a WARNING level statement on stdout.  
 
@@ -1135,7 +1247,7 @@ A WARNING level statement.
 ---
 
 ## **make_hyperlink\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L974-L996)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L1041-L1063)
 
 Creates a hyperlink from the specified URL.  
 
@@ -1173,8 +1285,37 @@ logI "Please see this $HYPERLINK_VALUE";
 
 ---
 
+## **move_file\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6059-L6118)
+
+Moves a file within the project target directory.  
+
+The file specified by the first argument is moved to the target destination specified by the second argument. Both the source path and target path arguments are interpreted as relative to the project target directory.  
+
+When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before a file can be moved. If a file at the specified destination already exists, it is overwritten.  
+
+When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. If a file at the specified destination already exists, it is not overwritten and this function will cause the application to cancel the entire Quickstart operation.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the source file to move in the project target directory. The source path must not be absolute. This is a mandatory argument. |
+| $2 | The relative path to the destination where to move the source file to in the project target directory. The target path must not be absolute. This is a mandatory argument. |
+
+**Examples:**
+
+```bash
+move_file "a_src_file.txt" "subdirA/subdirB/trgt_file.txt";
+```
+
+
+---
+
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5493-L5576)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5685-L5768)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -1206,7 +1347,7 @@ proceed_next_level "my_level_dir";
 ---
 
 ## **project_init_copy\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2884-L2953)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2972-L3041)
 
 Copies all project source template files to the project target directory.  
 
@@ -1235,7 +1376,7 @@ The path to the project source template files can be optionally specified as an 
 ---
 
 ## **project_init_copyright_headers\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4563-L4607)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4806-L4850)
 
 Processes the copyright information for created project files.  
 
@@ -1266,7 +1407,7 @@ project_init_copyright_headers "Apache License 2.0";
 ---
 
 ## **project_init_finish\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2561-L2623)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2649-L2711)
 
 Finish function for the Project Init system.  
 
@@ -1286,7 +1427,7 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **project_init_license\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4641-L4711)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4884-L4954)
 
 Processes the license and copyright information for the project to be initialized.  
 
@@ -1318,7 +1459,7 @@ project_init_license "java" "xml" "js";
 ---
 
 ## **project_init_process\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4854-L4928)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5097-L5171)
 
 Processes the project source template files copied to the project target directory.  
 
@@ -1335,7 +1476,7 @@ This function replaces some generally applicable substitution variables and then
 ---
 
 ## **project_init_process_quickstart\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2647-L2710)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2735-L2798)
 
 Primary processing function for the quickstart mode.  
 
@@ -1349,7 +1490,7 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **project_init_start\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2475-L2535)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L2563-L2623)
 
 Startup function for the Project Init system.  
 
@@ -1375,7 +1516,7 @@ This API function should **NOT** be called by an addon. An addon is part of an a
 ---
 
 ## **read_user_input_selection\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3392-L3515)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3490-L3609)
 
 Shows the specified strings as numbered selection items and lets the user select one of them.  
 
@@ -1426,7 +1567,7 @@ logI "Selected Item: ${my_list[index]}";
 ---
 
 ## **read_user_input_text\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3581-L3627)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3675-L3721)
 
 Shows a prompt to the user and lets him enter arbitrary text.  
 
@@ -1484,7 +1625,7 @@ logI "So, the other person's name is ${other_name}.";
 ---
 
 ## **read_user_input_yes_no\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3676-L3738)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L3770-L3832)
 
 Shows a prompt to the user and lets him answer a yes/no question.  
 
@@ -1534,8 +1675,36 @@ fi
 
 ---
 
+## **remove_file\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6146-L6205)
+
+Removes a file or directory within the project target directory.  
+
+The specified file path argument is interpreted as relative to the project target directory.  
+
+When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before a file can be removed.  
+
+When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. If the specified file or directory does not exist, or if it was not previously created by a Quickstart function, then this function will cause the application to cancel the entire Quickstart operation.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the file or directory to remove in the project target directory. The path must not be absolute. This is a mandatory argument. |
+
+**Examples:**
+
+```bash
+remove_file "subdirA/the_src_file.txt";
+```
+
+
+---
+
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5002-L5022)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5233-L5247)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1563,8 +1732,54 @@ remove_lang_version "17";
 
 ---
 
+## **replace_str\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4329-L4414)
+
+Replaces strings in source files with the specified string.  
+
+This function can be used in all modes. It searches for the text string pattern as specified by the first argument and replaces found occurrences with the text string of the second argument. The search pattern is interpreted as a regular expression, so character escaping might need to be applied by the caller if certain characters (e.g. '[' and ']') should be matched literally. If left unspecified, all files eligible for variable substitution are searched, otherwise the third argument may specify a concrete source file or a file extension pattern to limit the search process to the specified files. A file extension pattern must be indicated by the presence of a wildcard ('*') character in the argument. If the argument is a single wildcard character, then all files are matched (the default). By default, all found occurrences in each considered file are replaced with the specified string. This can be adjusted by the fourth argument, which can be a positive integer number specifying the maximum number of occurrences that should be replaced per file.  
+
+When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function. When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The string to replace. This is interpreted as a regular expression. This is a mandatory argument. |
+| $2 | The replacement string to use. This is a mandatory argument. |
+| $3 | The files or file extension to consider. This is an optional argument. |
+| $4 | The maximum number of times to replace a found string per processed file. This is an optional argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If all relevant files were successfully processed.  |
+| 1 | If a specified source file does not exist or is not a regular file.  |
+
+**Examples:**
+
+```bash
+# Replace all found strings everywhere in all files:
+replace_str "MyConstString" "The_Replacement_String";
+
+# Replace all occurrences of the pattern only in a specific file:
+replace_str "My[0-9].*A" "OtherB" "src/main/raven/Main.java";
+
+# Replace all occurrences only in all .java files:
+replace_str "MyA" "OtherB" "*.java";
+
+# Replace only the first occurrence in all files:
+replace_str "MyA" "OtherB" "*" 1;
+```
+
+
+---
+
 ## **replace_var\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4210-L4382)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L4463-L4625)
 
 Replaces all occurrences of the specified variable with the specified value.  
 
@@ -1603,7 +1818,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5230-L5292)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5428-L5490)
 
 Prompts the user to select the next init directory.  
 
@@ -1636,7 +1851,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5324-L5456)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5522-L5648)
 
 Shows the form question for the project type selection.  
 
@@ -1676,7 +1891,7 @@ selected_dir="$FORM_PROJECT_TYPE_DIR";
 ---
 
 ## **test_functionality_quickstart\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L308-L345)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L317-L354)
 
 Executes a functionality test run for the specified Quickstart function.  
 
@@ -1721,7 +1936,7 @@ function test_functionality() {
 ---
 
 ## **test_functionality_with\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L231-L259)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/tests/functionality_tests.sh#L240-L268)
 
 Executes a functionality test run with the specified test parameters.  
 
@@ -1758,7 +1973,7 @@ function test_functionality() {
 ---
 
 ## **warning\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L639-L641)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L643-L645)
 
 Adds a warning to the project initialization summary.  
 
@@ -1769,6 +1984,42 @@ This function adds the given warning message to the list of warnings shown at th
 |      |              |
 |:-----|:-------------|
 | $1 | A string message to log |
+
+
+---
+
+## **write_file\(\)**
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5906-L5949)
+
+Writes text to a file within the project target directory.  
+
+The file to write is specified by the first argument. The path is interpreted as relative to the project target directory. The content to write is specified by the second argument.  
+
+When in regular (form-based) application mode, the project target directory must have already been created by means of the [project_init_copy\(\)](#project_init_copy) function before a file can be written. If the specified file already exists, its content is overwritten. If it does not already exist, it is created.  
+
+When in Quickstart mode, the project target directory is the underlying Quickstart current working directory, i.e. where the Quickstart was initiated. If the specified file already exists, it is only overwritten if it was previously created by a Quickstart function, otherwise the entire Quickstart operation is cancelled by this function. The file is created if it does not already exists.
+
+**Since:** 1.8.0
+
+**Arguments:**
+
+|      |              |
+|:-----|:-------------|
+| $1 | The relative path of the source file to write to in the project target directory. The path must not be absolute. This is a mandatory argument. |
+| $2 | The file content to write to the specified file. Can be an empty string or omitted. This is an optional argument. |
+
+**Returns:**
+
+|      |              |
+|:-----|:-------------|
+| 0 | If the write operation was successful.  |
+| 1 | If the write operation to the specified file has failed.  |
+
+**Examples:**
+
+```bash
+write_file "src/project_file.txt" "The file content";
+```
 
 
 ---

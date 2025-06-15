@@ -1,6 +1,6 @@
 # Project Init: API Reference
 
-This document is the API reference for the Project Init system v1.8.2
+This document is the API reference for the Project Init system v1.8.3
 
 # **Exit Codes**
 
@@ -287,7 +287,7 @@ add_lang_version "8" "Java8";
 ---
 
 ## **append_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6048-L6091)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6049-L6092)
 
 Appends text to a file within the project target directory.  
 
@@ -514,7 +514,7 @@ assert_files_not_exist "${files[@]}";
 ---
 
 ## **clear_lang_versions\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5319-L5322)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5320-L5323)
 
 Clears all set language versions and their corresponding labels from the list of supported language standards.
 
@@ -603,7 +603,7 @@ copy_shared "copy/this/shared/res" "to/this/path/in/my/project";
 ---
 
 ## **directory_exists\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5915-L5933)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5916-L5934)
 
 Checks whether a directory exists within the project target directory.  
 
@@ -640,7 +640,7 @@ fi
 ---
 
 ## **expand_namespace_directories\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5374-L5446)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5375-L5447)
 
 Expands one or more namespace template directories to have the specified directory layout.  
 
@@ -696,7 +696,7 @@ Error information.
 ---
 
 ## **file_exists\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5864-L5882)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5865-L5883)
 
 Checks whether a regular file exists within the project target directory.  
 
@@ -917,7 +917,7 @@ The provided answer can be queried in source template files via the VAR_NODEJS_V
 ---
 
 ## **form_python_package_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L311-L339)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L312-L340)
 
 Prompts the user to enter the name of the main package, potentially including any namespace packages, that is used by the project.  
 
@@ -937,7 +937,7 @@ The provided answer can be queried in source template files via the VAR_NAMESPAC
 ---
 
 ## **form_python_pypi_deployment\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L366-L372)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L367-L373)
 
 Prompts the user to enter whether he wants to deploy the project to PyPI.
 
@@ -952,7 +952,7 @@ Prompts the user to enter whether he wants to deploy the project to PyPI.
 ---
 
 ## **form_python_use_linter\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L350-L356)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L351-L357)
 
 Prompts the user to enter whether he wants to use a linter during the project development.
 
@@ -967,7 +967,7 @@ Prompts the user to enter whether he wants to use a linter during the project de
 ---
 
 ## **form_python_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L173-L195)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L174-L196)
 
 Prompts the user to select the Python version to use for the project.  
 
@@ -986,7 +986,7 @@ The provided answer can be queried in source template files via the VAR_PYTHON_V
 ---
 
 ## **form_python_virtenv_name\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L226-L238)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/python/init.sh#L227-L239)
 
 Prompts the user to enter the name of the virtual environment to be used by the project.  
 
@@ -1286,7 +1286,7 @@ logI "Please see this $HYPERLINK_VALUE";
 ---
 
 ## **move_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6122-L6173)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6123-L6174)
 
 Moves a file within the project target directory.  
 
@@ -1315,7 +1315,7 @@ move_file "a_src_file.txt" "subdirA/subdirB/trgt_file.txt";
 ---
 
 ## **proceed_next_level\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5748-L5831)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5749-L5832)
 
 Proceeds to the next applicable init level and sources its init.sh script.  
 
@@ -1675,7 +1675,7 @@ fi
 ---
 
 ## **remove_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6201-L6252)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L6202-L6253)
 
 Removes a file or directory within the project target directory.  
 
@@ -1703,7 +1703,7 @@ remove_file "subdirA/the_src_file.txt";
 ---
 
 ## **remove_lang_version\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5293-L5307)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5293-L5308)
 
 Removes the specified language standard from the list of supported language versions.  
 
@@ -1811,7 +1811,7 @@ replace_var "VAR_TEST" "value only in .java files" "java";
 ---
 
 ## **select_next_level_directory\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5491-L5553)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5492-L5554)
 
 Prompts the user to select the next init directory.  
 
@@ -1844,7 +1844,7 @@ proceed_next_level "$selected_dir";
 ---
 
 ## **select_project_type\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5585-L5711)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5586-L5712)
 
 Shows the form question for the project type selection.  
 
@@ -1982,7 +1982,7 @@ This function adds the given warning message to the list of warnings shown at th
 ---
 
 ## **write_file\(\)**
-[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5969-L6012)
+[\[source\]](https://github.com/raven-computing/project-init/blob/v1-latest/libinit.sh#L5970-L6013)
 
 Writes text to a file within the project target directory.  
 

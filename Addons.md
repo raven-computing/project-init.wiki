@@ -285,7 +285,7 @@ In init script for init level 1 you can use the [select_project_type()](API-Refe
 ## Quickstart Functions
 
 *Since v1.4.0*  
-An addon can define its own [Quickstart](Introduction#quickstart-functions) functions. All Quickstart functions must be defined in a file **quickstart.sh** in the source root of your addon resouce. Your addon can define as many function there as it wants, including internal auxiliary functions. To mark a function as Quickstart-usable, the function name must start with the prefix '**quickstart_**', followed by an arbitrary Quickstart name. When specifying that function as an argument to the `project-init` command, the 'quickstart_'-prefix is omitted. Users must precede the Quickstart name with an '@' character in the command argument.
+An addon can define its own [Quickstart](Introduction#quickstart-functions) functions. All Quickstart functions must be defined in a file **quickstart.sh** in the source root of your addon resouce. Your addon can define as many functions there as it wants, including internal auxiliary functions. To mark a function as Quickstart-usable, the function name must start with the prefix '**quickstart_**', followed by an arbitrary Quickstart name. When specifying that function as an argument to the `project-init` command, the 'quickstart_'-prefix is omitted. Users must precede the Quickstart name with an '@' character in the command argument.
 
 For example, in the *quickstart.sh* file of your addon, you can place the following function definition:
 
